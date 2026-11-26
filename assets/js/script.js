@@ -23,6 +23,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const navMenu = document.getElementById("nav-menu");
+  if (navToggle && navMenu) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("hidden") === false;
+      navMenu.classList.toggle("flex", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
   const currentPath = window.location.pathname.endsWith("/")
     ? `${window.location.pathname}index.html`
     : window.location.pathname;

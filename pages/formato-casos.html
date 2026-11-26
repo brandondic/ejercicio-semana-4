@@ -20,7 +20,7 @@
 
       <section class="content-card p-6 md:p-8 mb-8">
         <h2 class="text-xl font-bold text-slate-900 mb-4">Campos</h2>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Tabla con desplazamiento horizontal">
           <table class="w-full text-sm text-left border border-slate-200 rounded-lg">
             <thead>
               <tr class="uppercase text-xs tracking-wide">
@@ -30,6 +30,8 @@
             </thead>
             <tbody class="divide-y divide-slate-200">
               <tr><td class="px-4 py-3 font-semibold">ID</td><td class="px-4 py-3">Identificador único del caso (por ejemplo, WEB-01).</td></tr>
+              <tr><td class="px-4 py-3 font-semibold">Requisito</td><td class="px-4 py-3">Requisito que cubre el caso (por ejemplo, RF-01), para la matriz de cobertura.</td></tr>
+              <tr><td class="px-4 py-3 font-semibold">Prioridad</td><td class="px-4 py-3">Alta, Media o Baja, según el riesgo del escenario.</td></tr>
               <tr><td class="px-4 py-3 font-semibold">Módulo</td><td class="px-4 py-3">Componente de la aplicación que se evalúa.</td></tr>
               <tr><td class="px-4 py-3 font-semibold">Caso de prueba</td><td class="px-4 py-3">Nombre del escenario.</td></tr>
               <tr><td class="px-4 py-3 font-semibold">Precondición</td><td class="px-4 py-3">Requisitos previos para ejecutar el caso.</td></tr>
@@ -44,10 +46,12 @@
 
       <section class="content-card p-6 md:p-8">
         <h2 class="text-xl font-bold text-slate-900 mb-4">Ejemplo</h2>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Tabla con desplazamiento horizontal">
           <table class="w-full text-sm text-left border border-slate-200 rounded-lg">
             <tbody class="divide-y divide-slate-200">
               <tr><th class="w-1/3 bg-slate-50 px-4 py-3 font-semibold">ID</th><td class="px-4 py-3">WEB-01</td></tr>
+              <tr><th class="bg-slate-50 px-4 py-3 font-semibold">Requisito</th><td class="px-4 py-3">RF-01 · Autenticación de usuarios</td></tr>
+              <tr><th class="bg-slate-50 px-4 py-3 font-semibold">Prioridad</th><td class="px-4 py-3">Alta</td></tr>
               <tr><th class="bg-slate-50 px-4 py-3 font-semibold">Módulo</th><td class="px-4 py-3">Login</td></tr>
               <tr><th class="bg-slate-50 px-4 py-3 font-semibold">Caso de prueba</th><td class="px-4 py-3">Iniciar sesión con credenciales válidas</td></tr>
               <tr><th class="bg-slate-50 px-4 py-3 font-semibold">Precondición</th><td class="px-4 py-3">Usuario de prueba creado y la aplicación desplegada en el entorno de pruebas.</td></tr>

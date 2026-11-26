@@ -33,11 +33,13 @@ qa-semana4/
 │       ├── script.js
 │       ├── tailwind-config.js
 │       ├── ejecucion-pruebas.js
+│       ├── scroll-to-top.js
 │       ├── plan-pruebas.js
 │       └── exportar-word.js
 ├── components/
 │   ├── navbar.html
-│   └── footer.html
+│   ├── footer.html
+│   └── scroll-top.html
 ├── pages/
 │   ├── ejecucion-pruebas.html
 │   ├── conclusiones.html
@@ -54,14 +56,14 @@ qa-semana4/
 - `index.html`: inicio del proyecto con tarjetas de acceso a cada sección.
 
 ### Páginas de contenido
-- `pages/ejecucion-pruebas.html`: resumen de la ejecución y tabla de los casos TC-01 a TC-31, con evidencias.
+- `pages/ejecucion-pruebas.html`: resumen de la ejecución, tabla de los casos TC-01 a TC-31 (con requisito y prioridad), matriz de cobertura por requisito, casos propuestos PROP-01 a PROP-22 y evidencias.
 - `pages/conclusiones.html`: conclusiones y recomendaciones para el desarrollador.
 - `pages/plan-pruebas.html`: plan de pruebas web funcionales, responsive, de compatibilidad y rendimiento, con automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle; JMeter se usa para carga concurrente de la página de login y sus recursos, sin repetir los casos funcionales de API.
-- `pages/formato-casos.html`: estructura base para registrar casos de prueba y un ejemplo real.
+- `pages/formato-casos.html`: estructura base para registrar casos de prueba (incluye requisito y prioridad) y un ejemplo real.
 
 ### Componentes y datos
-- `components/`: navbar y footer compartidos por todas las páginas. Se cargan con `assets/js/script.js`.
-- `test-data/casos-prueba.json`: datos de los 31 casos. `assets/js/ejecucion-pruebas.js` los muestra en la tabla de ejecución.
+- `components/`: navbar (con menú hamburguesa en móvil), footer y botón de volver arriba, compartidos por todas las páginas. Se cargan con `assets/js/script.js`; el botón usa `assets/js/scroll-to-top.js`.
+- `test-data/casos-prueba.json`: resumen, requisitos, los 31 casos ejecutados (`casos`) y los casos propuestos aún sin ejecutar (`casosPropuestos`). `assets/js/ejecucion-pruebas.js` los muestra en las tablas, el resumen y la matriz de cobertura.
 - `test-data/plan-pruebas-web.json`: alcance web, criterios, roles, cronograma, herramientas de automatización de interfaz, referencias, casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan.
 - `assets/js/exportar-word.js`: genera el plan en formato Word (`.doc`) para descargarlo desde la página del plan. Word lo abre directamente.
 
@@ -101,11 +103,13 @@ Para detener el servidor, presionar `Ctrl + C` en la terminal.
 
 - El proyecto es una presentación estática sin backend.
 - Tailwind CSS se carga desde CDN, por lo que se requiere conexión a internet. La configuración de colores está en `assets/js/tailwind-config.js`.
+- El sitio es responsive y se revisó sin scroll horizontal entre 320 y 1440 px. Las tablas anchas se desplazan dentro de su contenedor, que se puede recorrer con el teclado.
 - Las rutas relativas funcionan tanto en la raíz como dentro de `pages/`, y en el sitio desplegado en GitHub Pages.
 - Para agregar una página nueva, crear el archivo en `pages/`, copiar la estructura de una existente y agregar el enlace en `components/navbar.html`.
 
 ## Estado del proyecto
 
 - Los casos TC-01 a TC-31 están documentados con estado **Aprobado** (31 de 31), según el reporte de ejecución de Newman.
+- Los casos PROP-01 a PROP-22 están propuestos y pendientes de ejecución o de definición de reglas de negocio. Los requisitos (RF/RNF) se infirieron de los casos de la Semana 2 y deben confirmarse con el equipo.
 - Pendiente: captura de la colección en Postman (`assets/img/postman-lector.png`), referenciada en `pages/ejecucion-pruebas.html`.
 - Repositorio publicado en GitHub y sitio disponible en [GitHub Pages](https://brandondic.github.io/ejercicio-semana-4/).
