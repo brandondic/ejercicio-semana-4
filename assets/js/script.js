@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const root = isInPages ? "../" : "";
 
   // Los componentes se cargan con fetch, por eso el sitio debe abrirse desde un servidor local.
+  const scrollTopPlaceholder = document.createElement("div");
+  scrollTopPlaceholder.setAttribute("data-component", "scroll-top");
+  document.body.appendChild(scrollTopPlaceholder);
+
   const placeholders = document.querySelectorAll("[data-component]");
 
   for (const placeholder of placeholders) {
@@ -35,4 +39,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+
+  const scrollTopScript = document.createElement("script");
+  scrollTopScript.src = `${root}assets/js/scroll-to-top.js`;
+  document.body.appendChild(scrollTopScript);
 });
