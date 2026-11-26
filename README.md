@@ -2,6 +2,10 @@
 
 Proyecto web estático que documenta la ejecución de los 31 casos de prueba de la API REST de solicitudes de la Semana 2, las conclusiones y recomendaciones para el desarrollo, un plan de pruebas para aplicaciones web y una plantilla para registrar casos de prueba.
 
+## Sitio publicado
+
+[Ver el sitio en GitHub Pages](https://brandondic.github.io/ejercicio-semana-4/)
+
 ## Descripción
 
 Este sitio presenta de forma ordenada los resultados de la ejecución del plan de pruebas definido en la Semana 2. Incluye el detalle de cada caso (TC-01 a TC-31), las evidencias de la ejecución, las conclusiones y recomendaciones derivadas de ella, un plan de pruebas para aplicaciones web y un formato base para documentar casos de prueba.
@@ -66,8 +70,8 @@ qa-semana4/
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
 
    ```bash
-   git clone https://github.com/brandon-inostroza-3it/qa-semana4.git
-   cd qa-semana4
+   git clone https://github.com/brandondic/ejercicio-semana-4.git
+   cd ejercicio-semana-4
    ```
 
 2. Levantar un servidor local desde la raíz del proyecto (requiere Python 3):
@@ -104,4 +108,4 @@ Para detener el servidor, presionar `Ctrl + C` en la terminal.
 
 - Los casos TC-01 a TC-31 están documentados con estado **Aprobado** (31 de 31), según el reporte de ejecución de Newman.
 - Pendiente: captura de la colección en Postman (`assets/img/postman-lector.png`), referenciada en `pages/ejecucion-pruebas.html`.
-- Pendiente: publicación del repositorio en GitHub y del sitio en GitHub Pages.
+- Repositorio publicado en GitHub y sitio disponible en [GitHub Pages](https://brandondic.github.io/ejercicio-semana-4/).
