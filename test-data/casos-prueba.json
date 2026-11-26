@@ -42,5 +42,127 @@
     { "id": "TC-29", "carpeta": "6. Flujo completo con ADMIN", "rol": "ADMIN", "casoPrueba": "Crear solicitud (guarda adminSolicitudId)", "metodoEndpoint": "POST /api/v1/solicitudes", "resultadoEsperado": "201", "estado": "Aprobado" },
     { "id": "TC-30", "carpeta": "6. Flujo completo con ADMIN", "rol": "ADMIN", "casoPrueba": "Consultar la solicitud", "metodoEndpoint": "GET /api/v1/solicitudes/{adminSolicitudId}", "resultadoEsperado": "200", "estado": "Aprobado" },
     { "id": "TC-31", "carpeta": "6. Flujo completo con ADMIN", "rol": "ADMIN", "casoPrueba": "Eliminar la solicitud", "metodoEndpoint": "DELETE /api/v1/solicitudes/{adminSolicitudId}", "resultadoEsperado": "204", "estado": "Aprobado" }
+  ],
+  "casosPropuestos": [
+    {
+      "id": "PROP-SOL-01",
+      "carpeta": "7. Integridad de solicitudes",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud con un usuario existente",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido.",
+      "datosPrueba": "Enviar titulo, estado y usuarioId válidos.",
+      "resultadoEsperado": "La API responde 201 y la solicitud queda persistida asociada al usuario.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-SOL-02",
+      "carpeta": "7. Integridad de solicitudes",
+      "capa": "API",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud sin título",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido.",
+      "datosPrueba": "Omitir titulo o enviarlo vacío.",
+      "resultadoEsperado": "La API responde 400 y no se persiste la solicitud.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-SOL-03",
+      "carpeta": "7. Integridad de solicitudes",
+      "capa": "API",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud sin estado",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido.",
+      "datosPrueba": "Omitir estado o enviarlo como null.",
+      "resultadoEsperado": "La API rechaza la solicitud con un error de validación y no la persiste.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-SOL-04",
+      "carpeta": "7. Integridad de solicitudes",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud con un usuario inexistente",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "El usuario indicado no existe.",
+      "datosPrueba": "Enviar un usuarioId que no corresponda a un registro de usuarios.",
+      "resultadoEsperado": "La API responde 409 y no se persiste la solicitud.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-SOL-05",
+      "carpeta": "7. Integridad de solicitudes",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud sin indicar el número de vacantes",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido.",
+      "datosPrueba": "Omitir numero_vacantes.",
+      "resultadoEsperado": "La solicitud se crea y el valor persistido de numero_vacantes es 1.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-DOC-01",
+      "carpeta": "8. Integridad de documentos",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud con un documento válido asociado",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido y la solicitud admite documentos en la petición.",
+      "datosPrueba": "Enviar un documento con extension y nombre_archivo.",
+      "resultadoEsperado": "La solicitud y el documento quedan persistidos; documentos.solicitud_id referencia la solicitud creada.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-DOC-02",
+      "carpeta": "8. Integridad de documentos",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud con un documento sin extensión",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido y la solicitud admite documentos en la petición.",
+      "datosPrueba": "Enviar un documento sin extension o con extension null.",
+      "resultadoEsperado": "La API responde 400 y no persiste el documento ni una solicitud parcial.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-DOC-03",
+      "carpeta": "8. Integridad de documentos",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Crear una solicitud con un documento sin nombre de archivo",
+      "metodoEndpoint": "POST /api/v1/solicitudes",
+      "precondiciones": "Existe un usuario válido y la solicitud admite documentos en la petición.",
+      "datosPrueba": "Enviar un documento sin nombre_archivo o con nombre_archivo null.",
+      "resultadoEsperado": "La API responde 400 y no persiste el documento ni una solicitud parcial.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-DOC-04",
+      "carpeta": "8. Integridad de documentos",
+      "capa": "Base de datos",
+      "rol": "Prueba de integración",
+      "casoPrueba": "Impedir asociar un documento a una solicitud inexistente",
+      "metodoEndpoint": "INSERT en documentos",
+      "precondiciones": "No existe la solicitud indicada por solicitud_id.",
+      "datosPrueba": "Insertar un documento con solicitud_id inexistente.",
+      "resultadoEsperado": "La clave foránea rechaza la inserción y no se crea el documento.",
+      "estado": "Pendiente de ejecución"
+    },
+    {
+      "id": "PROP-DOC-05",
+      "carpeta": "8. Integridad de documentos",
+      "capa": "API y base de datos",
+      "rol": "GESTOR",
+      "casoPrueba": "Eliminar una solicitud que tiene documentos asociados",
+      "metodoEndpoint": "DELETE /api/v1/solicitudes/{solicitudId}",
+      "precondiciones": "Existe una solicitud con al menos un documento asociado.",
+      "datosPrueba": "Eliminar la solicitud mediante su identificador.",
+      "resultadoEsperado": "La API responde 204; la solicitud y sus documentos asociados dejan de existir.",
+      "estado": "Pendiente de ejecución"
+    }
   ]
 }
