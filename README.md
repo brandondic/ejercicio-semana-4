@@ -52,13 +52,13 @@ qa-semana4/
 ### Páginas de contenido
 - `pages/ejecucion-pruebas.html`: resumen de la ejecución y tabla de los casos TC-01 a TC-31, con evidencias.
 - `pages/conclusiones.html`: conclusiones y recomendaciones para el desarrollador.
-- `pages/plan-pruebas.html`: plan de pruebas para aplicaciones web (funcional, usabilidad, responsive, compatibilidad y regresión), con herramientas.
+- `pages/plan-pruebas.html`: plan de pruebas web funcionales, responsive, de compatibilidad y rendimiento, con automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle.
 - `pages/formato-casos.html`: estructura base para registrar casos de prueba y un ejemplo real.
 
 ### Componentes y datos
 - `components/`: navbar y footer compartidos por todas las páginas. Se cargan con `assets/js/script.js`.
 - `test-data/casos-prueba.json`: datos de los 31 casos. `assets/js/ejecucion-pruebas.js` los muestra en la tabla de ejecución.
-- `test-data/plan-pruebas-web.json`: alcance, criterios, roles, cronograma, tipos de prueba, herramientas, referencias, casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan.
+- `test-data/plan-pruebas-web.json`: alcance web, criterios, roles, cronograma, herramientas de automatización de interfaz, referencias, casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan.
 - `assets/js/exportar-word.js`: genera el plan en formato Word (`.doc`) para descargarlo desde la página del plan. Word lo abre directamente.
 
 ## Cómo ejecutar localmente

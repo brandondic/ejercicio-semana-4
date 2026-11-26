@@ -1,6 +1,6 @@
 {
   "titulo": "Plan de pruebas - Aplicación web",
-  "objetivo": "Validar que la aplicación web funcione correctamente en los flujos principales (navegación, login, formularios), que sea usable y responsive, y que sea compatible con los navegadores definidos.",
+  "objetivo": "Validar que la aplicación web funcione correctamente en los flujos principales de interfaz (navegación, inicio de sesión y formularios), que sea usable y responsive, y que sea compatible con los navegadores definidos.",
   "version": "1.0",
   "alcance": {
     "incluye": [
@@ -10,7 +10,7 @@
       "Diseño responsive en móvil, tablet y escritorio",
       "Compatibilidad en Chrome, Edge y Firefox",
       "Regresión de los flujos críticos tras cada cambio",
-      "Pruebas de carga y rendimiento de la API con JMeter"
+      "Rendimiento de carga y visualización de páginas web en navegador"
     ],
     "excluye": [
       "Pruebas de seguridad avanzadas (pentesting)",
@@ -63,7 +63,7 @@
       "mitigacion": "Ejecutar la suite de compatibilidad en Chrome, Edge y Firefox antes del cierre."
     },
     {
-      "riesgo": "Roles mal asignados o tokens desactualizados muestran acciones que el usuario no debe ejecutar.",
+      "riesgo": "Roles mal asignados o sesiones desactualizadas muestran acciones que el usuario no debe ejecutar.",
       "mitigacion": "Probar cada rol (LECTOR, GESTOR, ADMIN) con usuarios dedicados y cerrar sesión tras cambiar roles."
     }
   ],
@@ -73,17 +73,19 @@
     { "tipo": "Responsive", "descripcion": "Móvil, tablet y escritorio." },
     { "tipo": "Compatibilidad", "descripcion": "Chrome, Edge y Firefox." },
     { "tipo": "Regresión", "descripcion": "Validación de los flujos críticos tras cada cambio." },
-    { "tipo": "Rendimiento", "descripcion": "Tiempos de respuesta y capacidad de la API bajo carga con JMeter." }
+    { "tipo": "Rendimiento web", "descripcion": "Tiempo de carga y estabilidad visual de las páginas en navegador, medidos con Lighthouse y Chrome DevTools." }
   ],
   "herramientas": [
-    { "herramienta": "Chrome DevTools", "uso": "Inspección" },
+    { "herramienta": "IntelliJ IDEA", "uso": "Desarrollo y ejecución de las pruebas automatizadas web" },
+    { "herramienta": "Cucumber", "uso": "Definición de escenarios de prueba web en lenguaje Gherkin" },
+    { "herramienta": "Selenium WebDriver", "uso": "Automatización de interacciones y validaciones en el navegador" },
+    { "herramienta": "Gradle", "uso": "Gestión de dependencias y ejecución de la suite automatizada" },
+    { "herramienta": "Chrome DevTools", "uso": "Inspección de interfaz, consola y recursos de la página" },
+    { "herramienta": "Lighthouse", "uso": "Medición de rendimiento y estabilidad visual de páginas web" },
     { "herramienta": "Jira", "uso": "Gestión de defectos" },
     { "herramienta": "GitHub", "uso": "Repositorio" },
-    { "herramienta": "Postman", "uso": "APIs" },
     { "herramienta": "BrowserStack", "uso": "Compatibilidad" },
-    { "herramienta": "VS Code", "uso": "Desarrollo" },
-    { "herramienta": "Figma", "uso": "Diseño" },
-    { "herramienta": "JMeter", "uso": "Carga y rendimiento de la API" }
+    { "herramienta": "Figma", "uso": "Diseño" }
   ],
   "referencias": [
     "Tailwind CSS",
@@ -187,9 +189,9 @@
       "id": "WEB-11",
       "modulo": "Compatibilidad",
       "tipo": "Compatibilidad",
-      "titulo": "Flujo de login en Chrome, Edge y Firefox",
-      "pasos": "1. Ejecutar WEB-01 en cada navegador. 2. Comparar el resultado.",
-      "resultadoEsperado": "El flujo se comporta igual en los tres navegadores, sin errores en la consola.",
+      "titulo": "Navegación web en Chrome, Edge y Firefox",
+      "pasos": "1. Abrir la aplicación en cada navegador. 2. Recorrer las páginas y ejecutar los flujos principales de interfaz. 3. Comparar el resultado.",
+      "resultadoEsperado": "La navegación y los elementos de la interfaz se muestran y funcionan correctamente en los tres navegadores.",
       "prioridad": "Alta"
     },
     {
@@ -233,26 +235,26 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "titulo": "Sesión expirada redirige al inicio de sesión",
-      "pasos": "1. Iniciar sesión. 2. Esperar a que expire el token (o invalidarlo). 3. Ejecutar una acción que consume datos.",
+      "pasos": "1. Iniciar sesión. 2. Esperar a que expire la sesión. 3. Intentar continuar usando la aplicación.",
       "resultadoEsperado": "El sistema muestra 'Tu sesión expiró' y redirige a la página de inicio de sesión sin perder la pantalla de origen.",
       "prioridad": "Alta"
     },
     {
-      "id": "PERF-01",
-      "modulo": "API - Listado",
-      "tipo": "Rendimiento",
-      "titulo": "Carga concurrente sobre el listado de solicitudes",
-      "pasos": "1. Obtener un token de GESTOR. 2. En JMeter, ejecutar 50 hilos durante 5 minutos sobre GET /api/v1/solicitudes. 3. Registrar tiempos y tasa de error.",
-      "resultadoEsperado": "p95 menor a 500 ms y tasa de error menor al 1 % (valores a validar con el equipo).",
+      "id": "WEB-17",
+      "modulo": "Rendimiento web",
+      "tipo": "Rendimiento web",
+      "titulo": "Verificar rendimiento de la página de inicio",
+      "pasos": "1. Abrir la página de inicio en un navegador de escritorio y otro móvil. 2. Ejecutar una auditoría de Lighthouse. 3. Registrar las métricas de Core Web Vitals.",
+      "resultadoEsperado": "La página cumple los umbrales acordados: LCP ≤ 2,5 s, INP ≤ 200 ms y CLS ≤ 0,1.",
       "prioridad": "Alta"
     },
     {
-      "id": "PERF-02",
-      "modulo": "API - Listado con documentos",
-      "tipo": "Rendimiento",
-      "titulo": "Costo de la consulta en lote con documentos",
-      "pasos": "1. Ejecutar en JMeter 20 hilos durante 5 minutos sobre GET /api/v1/solicitudes?incluirDocumentos=true. 2. Comparar contra PERF-01.",
-      "resultadoEsperado": "p95 menor a 1000 ms y ningún 502 durante la prueba.",
+      "id": "WEB-18",
+      "modulo": "Rendimiento web",
+      "tipo": "Rendimiento web",
+      "titulo": "Verificar estabilidad visual durante la carga de páginas",
+      "pasos": "1. Cargar las páginas principales en el navegador. 2. Revisar el reporte de Lighthouse y la carga de recursos con Chrome DevTools.",
+      "resultadoEsperado": "El contenido principal se visualiza sin desplazamientos inesperados y no quedan recursos de la página con errores de carga.",
       "prioridad": "Media"
     }
   ]
