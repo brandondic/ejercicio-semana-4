@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de pruebas web · QA Semana 4</title>
+    <link rel="icon" href="../assets/img/LOGO-1.webp" type="image/webp" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <div data-component="navbar"></div>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8 w-full">
+      <header class="highlight-box mb-8">
+        <h1 class="section-title">Plan de pruebas para la aplicación web</h1>
+        <p>Plan para validar la aplicación web desarrollada en la Semana 4: alcance, criterios, roles, cronograma, riesgos y casos de prueba.</p>
+        <div class="mt-5">
+          <button id="exportar-word" type="button" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">Descargar plan de pruebas (Word)</button>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+        <div class="content-card p-5"><p class="text-xs uppercase tracking-wide text-slate-500">Proyecto</p><p class="font-semibold">Aplicación web (Semana 4)</p></div>
+        <div class="content-card p-5"><p class="text-xs uppercase tracking-wide text-slate-500">Ambiente</p><p class="font-semibold">Pruebas (desplegado por URL)</p></div>
+        <div class="content-card p-5"><p class="text-xs uppercase tracking-wide text-slate-500">Versión</p><p class="font-semibold">1.0</p></div>
+        <div class="content-card p-5"><p class="text-xs uppercase tracking-wide text-slate-500">Responsable</p><p class="font-semibold">Brandon Inostroza</p></div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">1. Objetivo</h2>
+        <p id="plan-objetivo" class="text-slate-700"></p>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">2. Alcance</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold mb-2">Incluye</h3>
+            <ul id="plan-incluye" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2">Excluye</h3>
+            <ul id="plan-excluye" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">3. Criterios de entrada y salida</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold mb-2">Entrada</h3>
+            <ul id="plan-entrada" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2">Salida</h3>
+            <ul id="plan-salida" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">4. Estrategia: tipos de prueba</h2>
+        <div id="plan-tipos" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">5. Roles y responsabilidades</h2>
+        <div class="overflow-x-auto">
+          <table id="plan-roles" class="w-full text-sm border border-slate-200 rounded-lg"></table>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">6. Cronograma</h2>
+        <div class="overflow-x-auto">
+          <table id="plan-cronograma" class="w-full text-sm border border-slate-200 rounded-lg"></table>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">7. Entregables</h2>
+        <ul id="plan-entregables" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">8. Riesgos y mitigación</h2>
+        <div class="overflow-x-auto">
+          <table id="plan-riesgos" class="w-full text-sm border border-slate-200 rounded-lg"></table>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="text-xl font-bold text-slate-900">9. Casos de prueba web</h2>
+          <div class="flex gap-2">
+            <button id="exportar-csv" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Exportar casos (CSV)</button>
+            <button id="exportar-json" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Exportar casos (JSON)</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="plan-casos" class="w-full text-sm border border-slate-200 rounded-lg"></table>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">10. Herramientas</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border border-slate-200 rounded-lg">
+            <thead><tr><th class="px-3 py-3 text-left">Herramienta</th><th class="px-3 py-3 text-left">Uso</th></tr></thead>
+            <tbody id="plan-herramientas" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">11. Referencias</h2>
+        <ul id="plan-referencias" class="list-disc pl-6 space-y-2 text-slate-700"></ul>
+      </section>
+    </main>
+
+    <div data-component="footer"></div>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@9.16.1/dist/index.iife.js"></script>
+    <script src="../assets/js/exportar-word.js"></script>
+    <script src="../assets/js/plan-pruebas.js"></script>
+  </body>
+</html>

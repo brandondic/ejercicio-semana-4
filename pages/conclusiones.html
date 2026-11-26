@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conclusiones · QA Semana 4</title>
+    <link rel="icon" href="../assets/img/LOGO-1.webp" type="image/webp" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <div data-component="navbar"></div>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8 w-full">
+      <header class="highlight-box mb-8">
+        <h1 class="section-title">Conclusiones y recomendaciones</h1>
+        <p>Resultado de la ejecución de los 31 casos de la Semana 2 y acciones sugeridas para el equipo de desarrollo.</p>
+      </header>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Conclusiones</h2>
+        <ul class="list-disc pl-6 space-y-3 text-slate-700">
+          <li>Los 31 casos de prueba se ejecutaron y todos resultaron aprobados (43 aserciones).</li>
+          <li>Los controles de autenticación responden como se esperaba: sin token o con token inválido el acceso se rechaza.</li>
+          <li>Los permisos por rol (GESTOR, LECTOR y ADMIN) se aplican correctamente en lectura, creación y eliminación.</li>
+          <li>Las validaciones de datos (11 casos) cubren campos obligatorios y formatos, y devuelven el código de error esperado.</li>
+          <li>El flujo completo de ADMIN (creación, consulta y eliminación de una solicitud) funciona de extremo a extremo.</li>
+        </ul>
+      </section>
+
+      <section class="content-card p-6 md:p-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Recomendaciones para el desarrollador</h2>
+        <ul class="list-disc pl-6 space-y-3 text-slate-700">
+          <li>Agregar casos negativos adicionales para límites de longitud y caracteres especiales en los campos.</li>
+          <li>Registrar en los mensajes de error la causa del rechazo, para facilitar la corrección por parte del usuario.</li>
+        </ul>
+      </section>
+    </main>
+
+    <div data-component="footer"></div>
+
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

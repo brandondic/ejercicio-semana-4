@@ -1,0 +1,107 @@
+# Programa Eureka 2026 - QA Automatizador - Semana 4
+
+Proyecto web estático que documenta la ejecución de los 31 casos de prueba de la API REST de solicitudes de la Semana 2, las conclusiones y recomendaciones para el desarrollo, un plan de pruebas para aplicaciones web y una plantilla para registrar casos de prueba.
+
+## Descripción
+
+Este sitio presenta de forma ordenada los resultados de la ejecución del plan de pruebas definido en la Semana 2. Incluye el detalle de cada caso (TC-01 a TC-31), las evidencias de la ejecución, las conclusiones y recomendaciones derivadas de ella, un plan de pruebas para aplicaciones web y un formato base para documentar casos de prueba.
+
+## Objetivos del proyecto
+
+- Documentar la ejecución de los casos de prueba de la API REST de solicitudes.
+- Registrar evidencias y resultados por caso.
+- Presentar las conclusiones y recomendaciones para el equipo de desarrollo.
+- Describir un plan de pruebas para aplicaciones web.
+- Definir un formato base para la documentación de casos de prueba.
+
+## Estructura del proyecto
+
+```text
+qa-semana4/
+├── README.md
+├── .gitignore
+├── index.html
+├── assets/
+│   ├── css/
+│   │   └── styles.css
+│   ├── img/
+│   └── js/
+│       ├── script.js
+│       ├── tailwind-config.js
+│       ├── ejecucion-pruebas.js
+│       ├── plan-pruebas.js
+│       └── exportar-word.js
+├── components/
+│   ├── navbar.html
+│   └── footer.html
+├── pages/
+│   ├── ejecucion-pruebas.html
+│   ├── conclusiones.html
+│   ├── plan-pruebas.html
+│   └── formato-casos.html
+└── test-data/
+    ├── casos-prueba.json
+    └── plan-pruebas-web.json
+```
+
+## Contenido incluido
+
+### Página principal
+- `index.html`: inicio del proyecto con tarjetas de acceso a cada sección.
+
+### Páginas de contenido
+- `pages/ejecucion-pruebas.html`: resumen de la ejecución y tabla de los casos TC-01 a TC-31, con evidencias.
+- `pages/conclusiones.html`: conclusiones y recomendaciones para el desarrollador.
+- `pages/plan-pruebas.html`: plan de pruebas para aplicaciones web (funcional, usabilidad, responsive, compatibilidad y regresión), con herramientas.
+- `pages/formato-casos.html`: estructura base para registrar casos de prueba y un ejemplo real.
+
+### Componentes y datos
+- `components/`: navbar y footer compartidos por todas las páginas. Se cargan con `assets/js/script.js`.
+- `test-data/casos-prueba.json`: datos de los 31 casos. `assets/js/ejecucion-pruebas.js` los muestra en la tabla de ejecución.
+- `test-data/plan-pruebas-web.json`: alcance, criterios, roles, cronograma, tipos de prueba, herramientas, referencias, casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan.
+- `assets/js/exportar-word.js`: genera el plan en formato Word (`.doc`) para descargarlo desde la página del plan. Word lo abre directamente.
+
+## Cómo ejecutar localmente
+
+1. Clonar el repositorio y entrar a la carpeta del proyecto:
+
+   ```bash
+   git clone https://github.com/brandon-inostroza-3it/qa-semana4.git
+   cd qa-semana4
+   ```
+
+2. Levantar un servidor local desde la raíz del proyecto (requiere Python 3):
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+3. Abrir en el navegador: [http://localhost:8000](http://localhost:8000)
+
+Alternativamente, se puede usar cualquier servidor estático (por ejemplo, `npx serve`) o la extensión Live Server de VS Code.
+
+Para detener el servidor, presionar `Ctrl + C` en la terminal.
+
+> **Importante:** no abrir `index.html` directamente desde el sistema de archivos (`file://`). El navbar, el footer y la tabla de casos se cargan con `fetch`, y el navegador lo bloquea sin servidor.
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript (carga de componentes y tabla de casos)
+- Tailwind CSS (CDN)
+- Git y GitHub
+- GitHub Pages (publicación)
+
+## Consideraciones
+
+- El proyecto es una presentación estática sin backend.
+- Tailwind CSS se carga desde CDN, por lo que se requiere conexión a internet. La configuración de colores está en `assets/js/tailwind-config.js`.
+- Las rutas relativas funcionan tanto en la raíz como dentro de `pages/`, y en el sitio desplegado en GitHub Pages.
+- Para agregar una página nueva, crear el archivo en `pages/`, copiar la estructura de una existente y agregar el enlace en `components/navbar.html`.
+
+## Estado del proyecto
+
+- Los casos TC-01 a TC-31 están documentados con estado **Aprobado** (31 de 31), según el reporte de ejecución de Newman.
+- Pendiente: captura de la colección en Postman (`assets/img/postman-lector.png`), referenciada en `pages/ejecucion-pruebas.html`.
+- Pendiente: publicación del repositorio en GitHub y del sitio en GitHub Pages.

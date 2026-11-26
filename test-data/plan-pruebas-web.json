@@ -1,0 +1,259 @@
+{
+  "titulo": "Plan de pruebas - Aplicación web",
+  "objetivo": "Validar que la aplicación web funcione correctamente en los flujos principales (navegación, login, formularios), que sea usable y responsive, y que sea compatible con los navegadores definidos.",
+  "version": "1.0",
+  "alcance": {
+    "incluye": [
+      "Navegación entre páginas y menús",
+      "Inicio de sesión y cierre de sesión",
+      "Formularios: validaciones de campos obligatorios, formatos y mensajes de error",
+      "Diseño responsive en móvil, tablet y escritorio",
+      "Compatibilidad en Chrome, Edge y Firefox",
+      "Regresión de los flujos críticos tras cada cambio",
+      "Pruebas de carga y rendimiento de la API con JMeter"
+    ],
+    "excluye": [
+      "Pruebas de seguridad avanzadas (pentesting)",
+      "Integraciones con servicios de terceros"
+    ]
+  },
+  "criteriosEntrada": [
+    "Aplicación web desplegada en el entorno de pruebas y accesible por URL.",
+    "Usuarios de prueba creados para los roles GESTOR, LECTOR y ADMIN.",
+    "Plan de pruebas y casos de prueba revisados y aprobados por el QA Lead.",
+    "Build estable sin errores de compilación ni de consola bloqueantes."
+  ],
+  "criteriosSalida": [
+    "100% de los casos de prioridad Alta ejecutados y aprobados.",
+    "No quedan defectos abiertos de severidad Crítica o Alta.",
+    "Al menos el 95% de los casos de prioridad Media aprobados.",
+    "Reporte de resultados y defectos entregado al equipo."
+  ],
+  "roles": [
+    { "rol": "QA Lead", "responsabilidad": "Aprobar el plan, priorizar casos y decidir los criterios de salida." },
+    { "rol": "QA Automatizador", "responsabilidad": "Diseñar, automatizar y ejecutar los casos de prueba; reportar resultados." },
+    { "rol": "Desarrollador Frontend", "responsabilidad": "Corregir defectos de interfaz, responsive y compatibilidad." },
+    { "rol": "Desarrollador Backend", "responsabilidad": "Corregir defectos de la lógica de negocio y de autenticación." },
+    { "rol": "Product Owner", "responsabilidad": "Validar que el comportamiento cumple los requisitos y resolver dudas funcionales." }
+  ],
+  "cronograma": [
+    { "fase": "Análisis y diseño de casos", "duracion": "2 días" },
+    { "fase": "Preparación del entorno y datos de prueba", "duracion": "1 día" },
+    { "fase": "Ejecución funcional y de regresión", "duracion": "2 días" },
+    { "fase": "Pruebas de responsive y compatibilidad", "duracion": "1 día" },
+    { "fase": "Reporte de resultados y cierre", "duracion": "1 día" }
+  ],
+  "entregables": [
+    "Plan de pruebas web (este documento).",
+    "Casos de prueba en formato estándar (ver sección Formato de casos).",
+    "Scripts de automatización ejecutables.",
+    "Reporte de ejecución con evidencias y listado de defectos."
+  ],
+  "riesgos": [
+    {
+      "riesgo": "Cambios de interfaz frecuentes rompen los selectores de los scripts automatizados.",
+      "mitigacion": "Usar atributos data-testid estables y revisar los selectores en cada sprint."
+    },
+    {
+      "riesgo": "Datos de prueba inconsistentes (usuarios bloqueados o inexistentes) invalidan los casos dependientes.",
+      "mitigacion": "Restaurar los datos de prueba antes de cada ciclo de ejecución."
+    },
+    {
+      "riesgo": "Diferencias de comportamiento entre navegadores.",
+      "mitigacion": "Ejecutar la suite de compatibilidad en Chrome, Edge y Firefox antes del cierre."
+    },
+    {
+      "riesgo": "Roles mal asignados o tokens desactualizados muestran acciones que el usuario no debe ejecutar.",
+      "mitigacion": "Probar cada rol (LECTOR, GESTOR, ADMIN) con usuarios dedicados y cerrar sesión tras cambiar roles."
+    }
+  ],
+  "tiposPrueba": [
+    { "tipo": "Funcionales", "descripcion": "Navegación, login y formularios." },
+    { "tipo": "Usabilidad", "descripcion": "Facilidad de uso y diseño intuitivo." },
+    { "tipo": "Responsive", "descripcion": "Móvil, tablet y escritorio." },
+    { "tipo": "Compatibilidad", "descripcion": "Chrome, Edge y Firefox." },
+    { "tipo": "Regresión", "descripcion": "Validación de los flujos críticos tras cada cambio." },
+    { "tipo": "Rendimiento", "descripcion": "Tiempos de respuesta y capacidad de la API bajo carga con JMeter." }
+  ],
+  "herramientas": [
+    { "herramienta": "Chrome DevTools", "uso": "Inspección" },
+    { "herramienta": "Jira", "uso": "Gestión de defectos" },
+    { "herramienta": "GitHub", "uso": "Repositorio" },
+    { "herramienta": "Postman", "uso": "APIs" },
+    { "herramienta": "BrowserStack", "uso": "Compatibilidad" },
+    { "herramienta": "VS Code", "uso": "Desarrollo" },
+    { "herramienta": "Figma", "uso": "Diseño" },
+    { "herramienta": "JMeter", "uso": "Carga y rendimiento de la API" }
+  ],
+  "referencias": [
+    "Tailwind CSS",
+    "GitHub Pages",
+    "Mozilla Developer Network (MDN)",
+    "ISTQB Foundation Level",
+    "Documentación oficial HTML5"
+  ],
+  "casos": [
+    {
+      "id": "WEB-01",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "titulo": "Iniciar sesión con credenciales válidas",
+      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar usuario y contraseña válidos. 3. Presionar 'Ingresar'.",
+      "resultadoEsperado": "El usuario accede al panel principal y ve su nombre en el encabezado.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-02",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "titulo": "Rechazar contraseña incorrecta",
+      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar usuario válido y contraseña incorrecta. 3. Presionar 'Ingresar'.",
+      "resultadoEsperado": "Se muestra el mensaje 'Credenciales inválidas' y el usuario permanece en la página de inicio de sesión.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-03",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "titulo": "Cerrar sesión",
+      "pasos": "1. Iniciar sesión. 2. Seleccionar 'Cerrar sesión' en el menú de usuario.",
+      "resultadoEsperado": "La sesión se cierra, se redirige a la página de inicio de sesión y las páginas protegidas ya no son accesibles.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-04",
+      "modulo": "Navegación",
+      "tipo": "Funcional",
+      "titulo": "Navegar entre las secciones del menú principal",
+      "pasos": "1. Iniciar sesión. 2. Seleccionar cada opción del menú principal.",
+      "resultadoEsperado": "Cada opción carga su sección correspondiente, sin errores 404 ni pantallas en blanco.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-05",
+      "modulo": "Navegación",
+      "tipo": "Funcional",
+      "titulo": "Acceso a página protegida sin sesión",
+      "pasos": "1. Cerrar sesión. 2. Escribir en el navegador la URL de una página protegida.",
+      "resultadoEsperado": "El sistema redirige a la página de inicio de sesión.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-06",
+      "modulo": "Formularios",
+      "tipo": "Funcional",
+      "titulo": "Validar campos obligatorios",
+      "pasos": "1. Abrir un formulario. 2. Dejar los campos obligatorios vacíos. 3. Presionar 'Guardar'.",
+      "resultadoEsperado": "No se envía el formulario y cada campo obligatorio muestra un mensaje de error junto al campo.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-07",
+      "modulo": "Formularios",
+      "tipo": "Funcional",
+      "titulo": "Validar formato de correo electrónico",
+      "pasos": "1. Abrir un formulario con campo de correo. 2. Ingresar 'usuario@dominio' sin extensión. 3. Presionar 'Guardar'.",
+      "resultadoEsperado": "El sistema muestra 'Formato de correo inválido' y no guarda los datos.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-08",
+      "modulo": "Formularios",
+      "tipo": "Funcional",
+      "titulo": "Guardar formulario con datos válidos",
+      "pasos": "1. Completar todos los campos con datos válidos. 2. Presionar 'Guardar'.",
+      "resultadoEsperado": "Se muestra el mensaje 'Guardado correctamente' y el registro aparece en el listado.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-09",
+      "modulo": "Usabilidad",
+      "tipo": "Usabilidad",
+      "titulo": "Identificar acciones principales sin ayuda",
+      "pasos": "1. Pedir a un usuario nuevo que cree un registro. 2. Observar el tiempo y los errores cometidos.",
+      "resultadoEsperado": "El usuario completa la tarea en menos de 2 minutos y sin más de un error de navegación.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-10",
+      "modulo": "Responsive",
+      "tipo": "Responsive",
+      "titulo": "Visualizar la página de inicio en móvil (375 px)",
+      "pasos": "1. Abrir la aplicación en modo móvil (375 px de ancho). 2. Revisar el menú y el contenido.",
+      "resultadoEsperado": "El menú se colapsa en un botón hamburguesa, no hay scroll horizontal y el texto es legible.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-11",
+      "modulo": "Compatibilidad",
+      "tipo": "Compatibilidad",
+      "titulo": "Flujo de login en Chrome, Edge y Firefox",
+      "pasos": "1. Ejecutar WEB-01 en cada navegador. 2. Comparar el resultado.",
+      "resultadoEsperado": "El flujo se comporta igual en los tres navegadores, sin errores en la consola.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-12",
+      "modulo": "Regresión",
+      "tipo": "Regresión",
+      "titulo": "Suite de regresión tras cada despliegue",
+      "pasos": "1. Ejecutar los casos de prioridad Alta. 2. Registrar los resultados.",
+      "resultadoEsperado": "Todos los casos de prioridad Alta pasan; cualquier fallo se reporta como defecto.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-13",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "titulo": "Usuario LECTOR no ve acciones de crear ni eliminar",
+      "pasos": "1. Iniciar sesión con un usuario de rol LECTOR. 2. Revisar el listado de solicitudes y la vista de detalle.",
+      "resultadoEsperado": "No aparecen los botones 'Crear' ni 'Eliminar'. El listado y el detalle siguen visibles.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-14",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "titulo": "Usuario GESTOR y ADMIN ven las acciones de crear y eliminar",
+      "pasos": "1. Iniciar sesión con un usuario de rol GESTOR. 2. Verificar los botones 'Crear' y 'Eliminar'. 3. Repetir con un usuario ADMIN.",
+      "resultadoEsperado": "Ambos roles ven las acciones de crear y eliminar, y pueden completarlas.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-15",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "titulo": "Mostrar mensaje claro cuando la acción no está permitida",
+      "pasos": "1. Iniciar sesión como LECTOR. 2. Abrir el formulario de creación mediante la URL directa.",
+      "resultadoEsperado": "La página muestra el mensaje 'No tienes permisos para esta acción' y no permite enviar el formulario.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-16",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "titulo": "Sesión expirada redirige al inicio de sesión",
+      "pasos": "1. Iniciar sesión. 2. Esperar a que expire el token (o invalidarlo). 3. Ejecutar una acción que consume datos.",
+      "resultadoEsperado": "El sistema muestra 'Tu sesión expiró' y redirige a la página de inicio de sesión sin perder la pantalla de origen.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "PERF-01",
+      "modulo": "API - Listado",
+      "tipo": "Rendimiento",
+      "titulo": "Carga concurrente sobre el listado de solicitudes",
+      "pasos": "1. Obtener un token de GESTOR. 2. En JMeter, ejecutar 50 hilos durante 5 minutos sobre GET /api/v1/solicitudes. 3. Registrar tiempos y tasa de error.",
+      "resultadoEsperado": "p95 menor a 500 ms y tasa de error menor al 1 % (valores a validar con el equipo).",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "PERF-02",
+      "modulo": "API - Listado con documentos",
+      "tipo": "Rendimiento",
+      "titulo": "Costo de la consulta en lote con documentos",
+      "pasos": "1. Ejecutar en JMeter 20 hilos durante 5 minutos sobre GET /api/v1/solicitudes?incluirDocumentos=true. 2. Comparar contra PERF-01.",
+      "resultadoEsperado": "p95 menor a 1000 ms y ningún 502 durante la prueba.",
+      "prioridad": "Media"
+    }
+  ]
+}
