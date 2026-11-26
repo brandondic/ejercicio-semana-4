@@ -52,7 +52,7 @@ qa-semana4/
 ### Páginas de contenido
 - `pages/ejecucion-pruebas.html`: resumen de la ejecución y tabla de los casos TC-01 a TC-31, con evidencias.
 - `pages/conclusiones.html`: conclusiones y recomendaciones para el desarrollador.
-- `pages/plan-pruebas.html`: plan de pruebas web funcionales, responsive, de compatibilidad y rendimiento, con automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle.
+- `pages/plan-pruebas.html`: plan de pruebas web funcionales, responsive, de compatibilidad y rendimiento, con automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle; JMeter se usa para carga HTTP del sitio.
 - `pages/formato-casos.html`: estructura base para registrar casos de prueba y un ejemplo real.
 
 ### Componentes y datos

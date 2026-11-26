@@ -82,6 +82,7 @@
     { "herramienta": "Gradle", "uso": "Gestión de dependencias y ejecución de la suite automatizada" },
     { "herramienta": "Chrome DevTools", "uso": "Inspección de interfaz, consola y recursos de la página" },
     { "herramienta": "Lighthouse", "uso": "Medición de rendimiento y estabilidad visual de páginas web" },
+    { "herramienta": "JMeter", "uso": "Simulación de usuarios concurrentes para medir carga y rendimiento HTTP del sitio web" },
     { "herramienta": "Jira", "uso": "Gestión de defectos" },
     { "herramienta": "GitHub", "uso": "Repositorio" },
     { "herramienta": "BrowserStack", "uso": "Compatibilidad" },
@@ -252,9 +253,9 @@
       "id": "WEB-18",
       "modulo": "Rendimiento web",
       "tipo": "Rendimiento web",
-      "titulo": "Verificar estabilidad visual durante la carga de páginas",
-      "pasos": "1. Cargar las páginas principales en el navegador. 2. Revisar el reporte de Lighthouse y la carga de recursos con Chrome DevTools.",
-      "resultadoEsperado": "El contenido principal se visualiza sin desplazamientos inesperados y no quedan recursos de la página con errores de carga.",
+      "titulo": "Medir carga del sitio web con usuarios concurrentes",
+      "pasos": "1. Configurar en JMeter las páginas web principales. 2. Simular la concurrencia esperada. 3. Revisar tiempos de respuesta y errores HTTP.",
+      "resultadoEsperado": "El sitio responde dentro de los umbrales de rendimiento acordados y no presenta errores HTTP durante la carga.",
       "prioridad": "Media"
     }
   ]
