@@ -10,7 +10,8 @@
       "Diseño responsive en móvil, tablet y escritorio",
       "Compatibilidad en Chrome, Edge y Firefox",
       "Regresión de los flujos críticos tras cada cambio",
-      "Rendimiento de carga y visualización de páginas web en navegador"
+      "Rendimiento de carga y visualización de páginas web en navegador",
+      "Carga concurrente de la página de login y sus recursos con JMeter"
     ],
     "excluye": [
       "Pruebas de seguridad avanzadas (pentesting)",
@@ -73,7 +74,7 @@
     { "tipo": "Responsive", "descripcion": "Móvil, tablet y escritorio." },
     { "tipo": "Compatibilidad", "descripcion": "Chrome, Edge y Firefox." },
     { "tipo": "Regresión", "descripcion": "Validación de los flujos críticos tras cada cambio." },
-    { "tipo": "Rendimiento web", "descripcion": "Tiempo de carga y estabilidad visual de las páginas en navegador, medidos con Lighthouse y Chrome DevTools." }
+    { "tipo": "Rendimiento web", "descripcion": "Tiempo de carga y estabilidad visual en navegador con Lighthouse y Chrome DevTools; carga concurrente de la página de login con JMeter." }
   ],
   "herramientas": [
     { "herramienta": "IntelliJ IDEA", "uso": "Desarrollo y ejecución de las pruebas automatizadas web" },
@@ -82,7 +83,7 @@
     { "herramienta": "Gradle", "uso": "Gestión de dependencias y ejecución de la suite automatizada" },
     { "herramienta": "Chrome DevTools", "uso": "Inspección de interfaz, consola y recursos de la página" },
     { "herramienta": "Lighthouse", "uso": "Medición de rendimiento y estabilidad visual de páginas web" },
-    { "herramienta": "JMeter", "uso": "Simulación de usuarios concurrentes para medir carga y rendimiento HTTP del sitio web" },
+    { "herramienta": "JMeter", "uso": "Carga concurrente de la URL de login y sus recursos web; medición de tiempos de respuesta y errores HTTP, sin repetir los casos funcionales de API" },
     { "herramienta": "Jira", "uso": "Gestión de defectos" },
     { "herramienta": "GitHub", "uso": "Repositorio" },
     { "herramienta": "BrowserStack", "uso": "Compatibilidad" },
@@ -253,9 +254,9 @@
       "id": "WEB-18",
       "modulo": "Rendimiento web",
       "tipo": "Rendimiento web",
-      "titulo": "Medir carga del sitio web con usuarios concurrentes",
-      "pasos": "1. Configurar en JMeter las páginas web principales. 2. Simular la concurrencia esperada. 3. Revisar tiempos de respuesta y errores HTTP.",
-      "resultadoEsperado": "El sitio responde dentro de los umbrales de rendimiento acordados y no presenta errores HTTP durante la carga.",
+      "titulo": "Medir carga de la página de login con usuarios concurrentes",
+      "pasos": "1. Acordar con el equipo la concurrencia, duración y umbrales en el entorno de pruebas autorizado. 2. Configurar en JMeter una petición a la URL de la página de login con descarga de sus recursos web, sin enviar credenciales. 3. Incrementar gradualmente los usuarios hasta la concurrencia acordada. 4. Registrar tiempos de respuesta, p95 y tasa de error HTTP.",
+      "resultadoEsperado": "La página de login y sus recursos responden dentro del p95 y la tasa de error acordados bajo la carga definida. La validación funcional del inicio de sesión se mantiene en WEB-01 y WEB-02.",
       "prioridad": "Media"
     }
   ]
