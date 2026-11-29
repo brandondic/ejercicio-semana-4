@@ -44,10 +44,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const casosHtml = plan.casos.map((c) => `
       <tr>
-        ${cell(c.id, "font-semibold")}${cell(c.modulo)}${cell(c.tipo)}${cell(c.titulo)}
+        ${cell(c.id, "font-semibold")}${cell(c.modulo)}${cell(c.tipo)}${cell(c.rol || "Todos los roles")}${cell(c.titulo)}
         ${cell(c.pasos)}${cell(c.resultadoEsperado)}${cell(c.prioridad)}
       </tr>`).join("");
-    fill("plan-casos", `<thead>${headerRow(["ID", "Módulo", "Tipo", "Caso", "Pasos", "Resultado esperado", "Prioridad"])}</thead>
+    fill("plan-casos", `<thead>${headerRow(["ID", "Módulo", "Tipo", "Rol", "Caso", "Pasos", "Resultado esperado", "Prioridad"])}</thead>
       <tbody class="divide-y divide-slate-200">${casosHtml}</tbody>`);
 
     setupExport(plan);
@@ -65,8 +65,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       URL.revokeObjectURL(url);
     };
 
-    const escapeCsv = (value) => `"${String(value).replace(/"/g, '""')}"`;
-    const fields = ["id", "modulo", "tipo", "titulo", "pasos", "resultadoEsperado", "prioridad"];
+    const escapeCsv = (value) => `"${String(value ?? "Todos los roles").replace(/"/g, '""')}"`;
+    const fields = ["id", "modulo", "tipo", "rol", "titulo", "pasos", "resultadoEsperado", "prioridad"];
 
     document.getElementById("exportar-csv")?.addEventListener("click", () => {
       const rows = [fields.join(","), ...plan.casos.map((c) => fields.map((f) => escapeCsv(c[f])).join(","))];

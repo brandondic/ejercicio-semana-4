@@ -106,8 +106,8 @@ function generarDocumentoWord(plan) {
     table(["Riesgo", "Mitigación"], plan.riesgos.map((r) => [r.riesgo, r.mitigacion])),
     heading("9. Casos de prueba web"),
     table(
-      ["ID", "Módulo · Tipo", "Caso", "Pasos", "Resultado esperado", "Prioridad"],
-      plan.casos.map((c) => [c.id, `${c.modulo} · ${c.tipo}`, c.titulo, c.pasos, c.resultadoEsperado, c.prioridad]),
+      ["ID", "Módulo · Tipo", "Rol", "Caso", "Pasos", "Resultado esperado", "Prioridad"],
+      plan.casos.map((c) => [c.id, `${c.modulo} · ${c.tipo}`, c.rol || "Todos los roles", c.titulo, c.pasos, c.resultadoEsperado, c.prioridad]),
       16,
     ),
     heading("10. Herramientas"),
