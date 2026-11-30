@@ -25,7 +25,7 @@
   },
   "criteriosEntrada": [
     "Frontend, API y Keycloak disponibles en el entorno de pruebas.",
-    "Una cuenta de prueba habilitada por rol (GESTOR, LECTOR y ADMIN), además de un usuarioId existente para crear solicitudes.",
+    "Una cuenta de prueba habilitada por rol (GESTOR, LECTOR y ADMIN), además de un usuarioId existente para crear solicitudes. En el entorno de pruebas: revisor-gestor (GESTOR), revisor-lector (LECTOR) y revisor-admin (ADMIN).",
     "Datos controlados: solicitudes con los cuatro estados, al menos 12 registros para paginación, y solicitudes con y sin metadatos de documentos.",
     "Entorno de pruebas con mecanismo controlado para simular errores HTTP y expiración/renovación de sesión sin afectar usuarios reales.",
     "Plan de pruebas y casos de prueba revisados y aprobados por el QA Lead.",
@@ -35,7 +35,8 @@
     "100% de los casos de prioridad Alta ejecutados y aprobados.",
     "No quedan defectos abiertos de severidad Crítica o Alta.",
     "Al menos el 95% de los casos de prioridad Media aprobados.",
-    "Reporte de resultados y defectos entregado al equipo."
+    "Reporte de resultados y defectos entregado al equipo.",
+    "Los defectos conocidos (WEB-15, WEB-40, WEB-51 y WEB-54) están registrados en Jira y corregidos, o aceptados explícitamente por el QA Lead."
   ],
   "roles": [
     { "rol": "QA Lead", "responsabilidad": "Aprobar el plan, priorizar casos y decidir los criterios de salida." },
@@ -165,7 +166,7 @@
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar campos obligatorios de una nueva solicitud",
       "pasos": "1. Abrir /solicitudes/nueva con un usuario GESTOR. 2. Dejar Usuario ID vacío y probar por separado Título vacío. 3. Presionar 'Crear solicitud' en cada prueba y revisar Network.",
-      "resultadoEsperado": "No sale una petición POST; el control inválido queda marcado y muestra su mensaje. Estado inicia en Pendiente y vacantes en 1, por lo que no se consideran campos vacíos en esta prueba.",
+      "resultadoEsperado": "Con Usuario ID vacío o Título vacío la solicitud no se crea; el campo inválido queda marcado y muestra su mensaje de error. Los campos Estado (Pendiente) y Número de vacantes (1) vienen con valor por defecto y no forman parte de esta validación.",
       "prioridad": "Alta"
     },
     {
@@ -498,6 +499,8 @@
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar extensión y nombre de archivo obligatorios y sus límites",
       "pasos": "1. Agregar una fila de documento. 2. Probar por separado extensión vacía, nombre vacío, extensión de 11 caracteres y nombre de 256. 3. Completar los demás campos e intentar crear en cada ejecución.",
+      "resultadoEsperado": "En cada caso la solicitud no se envía, la fila se conserva y el campo inválido muestra un mensaje que explica el error.",
+      "defectoConocido": "Si el campo inválido no muestra mensaje de error, registrar como defecto.",
       "resultadoEsperado": "No se envía la solicitud y la fila se conserva. Criterio UX: cada campo inválido explica el error; el frontend actual valida estos campos pero no renderiza mensajes mat-error, registrar esa brecha.",
       "prioridad": "Alta"
     },
@@ -608,7 +611,8 @@
       "rol": "GESTOR / ADMIN",
       "titulo": "Comprobar el tratamiento de un título compuesto solo por espacios",
       "pasos": "1. Como GESTOR, ingresar tres espacios en Título y completar los demás campos. 2. Enviar y revisar Network, snackbar y valor conservado.",
-      "resultadoEsperado": "Criterio esperado: rechazar espacios-only antes del POST. Implementación actual marca el control como válido, recorta el valor y depende del 400; si el servidor lo rechaza, mostrar 'Los datos enviados no son válidos. Revisa el formulario.' y registrar defecto hasta añadir validación local.",
+      "resultadoEsperado": "El título compuesto solo por espacios no se guarda: el campo queda inválido y la solicitud no se crea.",
+      "defectoConocido": "Hoy el campo acepta los espacios y el error lo informa el sistema al guardar. Registrar defecto si el campo no valida el título antes de guardar.",
       "prioridad": "Alta"
     },
     {
@@ -617,8 +621,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar valores límite de número de vacantes (1 y 50)",
-      "pasos": "1. Crear solicitudes separadas con vacantes 1 y 50. 2. En otras ejecuciones probar 0, 51 y campo vacío. 3. Revisar cada respuesta y detalle.",
-      "resultadoEsperado": "1 y 50 se aceptan; 0, 51 y vacío no generan POST y muestran validación de rango/requerido. La tabla de detalle conserva los límites válidos.",
+      "pasos": "1. Crear solicitudes separadas con vacantes 1 y 50. 2. Revisar cada respuesta y el detalle.",
+      "resultadoEsperado": "Las solicitudes con 1 y 50 vacantes se crean y el detalle muestra esos valores. Los valores fuera de rango (0, 51) se cubren en WEB-29.",
       "prioridad": "Media"
     },
     {
@@ -637,8 +641,9 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar que Usuario ID sea entero positivo",
-      "pasos": "1. Completar el formulario con Usuario ID vacío y luego probar 1.5 en ejecuciones separadas. 2. Enviar y revisar Network.",
-      "resultadoEsperado": "Vacío no genera POST. Criterio esperado para 1.5: mostrar error de entero positivo; el frontend actual valida required/min pero no integralidad y puede enviar el decimal (defecto conocido que debe confirmarse en Network).",
+      "pasos": "1. Completar el formulario con Usuario ID vacío y luego probar 1.5 en ejecuciones separadas. 2. Guardar y revisar si la solicitud se crea.",
+      "resultadoEsperado": "Con Usuario ID vacío la solicitud no se crea. Con 1.5 la solicitud no se crea y el campo muestra un error de número entero positivo.",
+      "defectoConocido": "Si con 1.5 la solicitud se crea, registrar defecto: el campo no valida que el valor sea entero.",
       "prioridad": "Media"
     },
     {
@@ -919,6 +924,36 @@
       "titulo": "Verificar texto alternativo e identidad de páginas informativas",
       "pasos": "1. Abrir Inicio y Acerca de. 2. Revisar el texto alternativo de cada ilustración con lector de pantalla o árbol de accesibilidad. 3. Revisar encabezados y títulos principales.",
       "resultadoEsperado": "Cada ilustración informativa tiene un alt descriptivo y cada ruta presenta un encabezado principal que identifica la pantalla; el texto no se duplica como nombre accesible redundante.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-83",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "rol": "Sin sesión",
+      "titulo": "Bloquear el acceso tras varios intentos fallidos de contraseña",
+      "pasos": "1. Abrir la aplicación sin sesión activa. 2. Ingresar un usuario de prueba con contraseña incorrecta repetidas veces, hasta superar el límite de intentos. 3. Intentar entrar con la contraseña correcta.",
+      "resultadoEsperado": "El sistema bloquea temporalmente la cuenta; no se muestra contenido autenticado y se informa que la cuenta está bloqueada o que hay que esperar. Al terminar la prueba, desbloquear la cuenta de prueba.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-84",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Mostrar error comprensible al cargar el listado si el servicio no responde",
+      "pasos": "1. Iniciar sesión con cualquier rol. 2. En el entorno de pruebas, simular que el servicio responde con error (503). 3. Abrir Solicitudes desde el menú.",
+      "resultadoEsperado": "La página muestra un mensaje de error comprensible y no queda en blanco; el menú sigue disponible para navegar a otras secciones.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-85",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "rol": "Sin sesión",
+      "titulo": "Mostrar un mensaje comprensible cuando el servicio de inicio de sesión no responde",
+      "pasos": "1. Abrir la aplicación sin sesión activa. 2. En el entorno de pruebas, simular que el servicio de inicio de sesión no está disponible. 3. Presionar el botón de iniciar sesión o recargar la aplicación.",
+      "resultadoEsperado": "La aplicación no queda en blanco ni en un bucle de redirecciones; muestra un mensaje comprensible de que el servicio de inicio de sesión no está disponible, y no muestra contenido protegido.",
       "prioridad": "Media"
     }
   ]
