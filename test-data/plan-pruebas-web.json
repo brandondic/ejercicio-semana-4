@@ -435,6 +435,326 @@
       "pasos": "1. Iniciar sesión como GESTOR. 2. Simular una falla del servicio (por ejemplo, error 500) al guardar una solicitud.",
       "resultadoEsperado": "El sistema muestra un mensaje comprensible, conserva los datos ingresados y no deja la pantalla en blanco.",
       "prioridad": "Media"
+    },
+    {
+      "id": "WEB-36",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar estado permitido mediante selector en formulario",
+      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Revisar las opciones del campo Estado.",
+      "resultadoEsperado": "El selector ofrece únicamente los 6 estados válidos ('Pendiente', 'En revisión', 'Aprobada', 'Rechazada', 'Cerrada', 'Cancelada') y no permite texto libre.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-37",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar longitud máxima de título (200 caracteres) y campos opcionales (50/100)",
+      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Ingresar 201 caracteres en Título, 51 en Área/País/Modalidad/Tipo de servicio/Nivel de experiencia y 101 en Localización. 3. Intentar guardar.",
+      "resultadoEsperado": "La interfaz bloquea el envío o muestra mensajes de validación de longitud máxima junto a cada campo antes o después de recibir 400.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-38",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Crear solicitud con todos los campos opcionales vacíos",
+      "pasos": "1. Iniciar sesión como GESTOR. 2. Completar únicamente usuarioId, título, estado y número de vacantes. 3. Guardar.",
+      "resultadoEsperado": "La solicitud se crea (201) y aparece en el listado y detalle sin errores por campos opcionales nulos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-39",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Adjuntar múltiples documentos en el formulario y verificar persistencia tras F5",
+      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Agregar 3 documentos válidos con nombreArchivo y extension. 3. Guardar, abrir el detalle y recargar la página con F5.",
+      "resultadoEsperado": "Los 3 documentos se guardan y siguen visibles en el detalle tras recargar la página.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-40",
+      "modulo": "Documentos",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar documento con extensión o nombreArchivo vacío o fuera de límite",
+      "pasos": "1. Agregar una fila de documento en el formulario. 2. Dejar extensión o nombreArchivo vacío, o superar 10 caracteres en extensión / 255 en nombreArchivo. 3. Intentar guardar.",
+      "resultadoEsperado": "La interfaz impide enviar o muestra error claro (400) sin crear una solicitud parcial sin documentos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-41",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Mostrar error amigable cuando usuarioId no existe en base de datos",
+      "pasos": "1. En el formulario de nueva solicitud, ingresar un usuarioId positivo inexistente (por ejemplo, 999999). 2. Guardar.",
+      "resultadoEsperado": "Ante el 409 del backend, la web muestra un mensaje claro indicando que el usuario responsable no existe o hay conflicto de datos, conservando el formulario.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-42",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Manejar falla del servicio de documentos (502 Bad Gateway)",
+      "pasos": "1. Simular caída o error 502 de documento-service al crear o consultar solicitud con documentos.",
+      "resultadoEsperado": "La interfaz muestra un mensaje indicando que el servicio de documentos no está disponible temporalmente, sin dejar la pantalla rota.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-43",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Evitar creación duplicada por doble clic en botón Guardar",
+      "pasos": "1. Completar el formulario de nueva solicitud con datos válidos. 2. Hacer doble clic rápido en el botón 'Guardar'.",
+      "resultadoEsperado": "El botón se deshabilita mientras dura la petición y se crea una única solicitud en el listado.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-44",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Eliminar solicitud con documentos asociados y confirmar cascada en UI",
+      "pasos": "1. Crear una solicitud con al menos 1 documento. 2. Eliminarla desde el listado o detalle confirmando en el modal. 3. Recargar con F5 e intentar acceder por URL directa.",
+      "resultadoEsperado": "La solicitud desaparece del listado y su URL directa muestra estado de no encontrada (404).",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-45",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Cancelar eliminación en modal de confirmación",
+      "pasos": "1. Seleccionar 'Eliminar' en una solicitud. 2. Presionar 'Cancelar' en el diálogo de confirmación.",
+      "resultadoEsperado": "El diálogo se cierra, no se envía petición DELETE y la solicitud permanece intacta.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-46",
+      "modulo": "Usuarios",
+      "tipo": "Funcional",
+      "rol": "ADMIN",
+      "titulo": "Listar usuarios y cambiar rol de LECTOR a GESTOR",
+      "pasos": "1. Iniciar sesión como ADMIN. 2. Ir a la sección de usuarios. 3. Cambiar el rol de un usuario LECTOR a GESTOR y guardar.",
+      "resultadoEsperado": "La API responde 204 y la tabla refleja el nuevo rol GESTOR tras recargar.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-47",
+      "modulo": "Usuarios",
+      "tipo": "Funcional",
+      "rol": "ADMIN",
+      "titulo": "Impedir quitar el rol ADMIN al último administrador desde la UI",
+      "pasos": "1. Iniciar sesión como el único ADMIN. 2. Intentar cambiar su propio rol a GESTOR o LECTOR.",
+      "resultadoEsperado": "Ante el 409 del backend, la interfaz muestra un mensaje indicando que debe existir al menos un administrador y mantiene el rol ADMIN.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-48",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "rol": "GESTOR / LECTOR",
+      "titulo": "GESTOR y LECTOR no ven ni pueden acceder a la gestión de usuarios",
+      "pasos": "1. Iniciar sesión como GESTOR (y repetir como LECTOR). 2. Revisar menú y navegar por URL directa a /usuarios.",
+      "resultadoEsperado": "La opción no aparece en el menú y el acceso directo redirige o muestra mensaje de acceso denegado (403).",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-49",
+      "modulo": "Solicitudes",
+      "tipo": "Usabilidad",
+      "rol": "Todos los roles",
+      "titulo": "Estado vacío y estado de carga en listado de solicitudes",
+      "pasos": "1. Abrir el listado con red lenta (throttling) y también con la base de datos sin solicitudes.",
+      "resultadoEsperado": "Durante la carga se muestra un indicador (spinner/skeleton); cuando no hay registros se muestra un mensaje claro de listado vacío.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-50",
+      "modulo": "Seguridad",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Renderizar texto con etiquetas HTML/script como texto plano (prevención XSS)",
+      "pasos": "1. Crear una solicitud con '<script>alert(1)</script>' en descripción y nombreArchivo. 2. Abrir el listado y detalle.",
+      "resultadoEsperado": "El texto se muestra literalmente como cadena sin ejecutar JavaScript ni alterar el DOM.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-51",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Rechazar título compuesto solo por espacios en blanco",
+      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Ingresar solo espacios en el campo Título y completar el resto de obligatorios. 3. Presionar 'Guardar'.",
+      "resultadoEsperado": "El formulario muestra error de campo obligatorio junto a Título y no envía o rechaza la solicitud.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-52",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar valores límite de número de vacantes (1 y 50)",
+      "pasos": "1. Crear una solicitud con número de vacantes = 1. 2. Crear otra solicitud con número de vacantes = 50. 3. Intentar ingresar 0, 51 o texto en el campo.",
+      "resultadoEsperado": "Los valores 1 y 50 se guardan correctamente; 0, 51 o valores no numéricos muestran error de rango (1 a 50).",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-53",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar valores límite de renta (0 y renta mínima igual a máxima)",
+      "pasos": "1. Ingresar rentaDesde = 0 y rentaHasta = 0 en el formulario y guardar. 2. Probar también rentaDesde = 2500000 y rentaHasta = 2500000.",
+      "resultadoEsperado": "Ambos casos se guardan correctamente sin error de validación.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-54",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar campo usuarioId con valor 0, negativo o texto",
+      "pasos": "1. En el formulario de nueva solicitud, ingresar 0, -1 o letras en usuarioId. 2. Intentar guardar.",
+      "resultadoEsperado": "El campo muestra error indicando que debe ser un número entero positivo y no guarda.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-55",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Seleccionar fecha de inicio de proyecto válida y opcional",
+      "pasos": "1. Crear una solicitud seleccionando una fecha válida en el selector de fecha. 2. Crear otra dejando el campo vacío.",
+      "resultadoEsperado": "Ambas se crean correctamente; la fecha seleccionada se muestra formateada en el detalle.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-56",
+      "modulo": "Solicitudes",
+      "tipo": "Usabilidad",
+      "rol": "Todos los roles",
+      "titulo": "Visualizar textos largos con tildes y saltos de línea en detalle",
+      "pasos": "1. Crear una solicitud con descripción, base educacional y conocimientos excluyentes extensos, con tildes y saltos de línea. 2. Abrir su vista de detalle.",
+      "resultadoEsperado": "Los textos se muestran completos, legibles, respetando caracteres especiales y sin desbordar el contenedor.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-57",
+      "modulo": "Documentos",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Agregar y quitar filas dinámicas de documentos antes de guardar",
+      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Agregar 2 filas de documentos. 3. Eliminar la primera fila antes de guardar. 4. Guardar y abrir el detalle.",
+      "resultadoEsperado": "La solicitud se crea únicamente con el documento restante.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-58",
+      "modulo": "Documentos",
+      "tipo": "Usabilidad",
+      "rol": "Todos los roles",
+      "titulo": "Mostrar estado vacío en documentos cuando una solicitud no tiene adjuntos",
+      "pasos": "1. Crear una solicitud sin documentos. 2. Abrir su vista de detalle.",
+      "resultadoEsperado": "La sección de documentos muestra un mensaje claro (por ejemplo, 'Sin documentos asociados') en lugar de una tabla vacía sin contexto.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-59",
+      "modulo": "Documentos",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Validar formato de extensión sin punto en documento",
+      "pasos": "1. Agregar un documento en el formulario. 2. Ingresar '.pdf' con punto inicial o verificar si el campo lo normaliza/rechaza.",
+      "resultadoEsperado": "El formulario indica el formato esperado sin punto (ej. 'pdf') o lo normaliza antes de enviar.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-60",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Mostrar cantidad o indicador de documentos en el listado enriquecido",
+      "pasos": "1. Abrir el listado de solicitudes con la opción o vista que incluye documentos. 2. Comparar una solicitud con documentos y otra sin documentos.",
+      "resultadoEsperado": "El listado refleja correctamente los documentos asociados (cantidad o lista) sin hacer peticiones individuales lentas.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-61",
+      "modulo": "Navegación",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Manejar acceso por URL directa a solicitud inexistente o ID inválido",
+      "pasos": "1. Iniciar sesión. 2. Navegar a /solicitudes/999999 y luego a /solicitudes/abc.",
+      "resultadoEsperado": "La interfaz muestra un mensaje claro de solicitud no encontrada o identificador inválido y ofrece volver al listado.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-62",
+      "modulo": "Navegación",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Mantener datos y sesión al recargar (F5) en detalle de solicitud",
+      "pasos": "1. Abrir el detalle de una solicitud existente con documentos. 2. Presionar F5 para recargar la página.",
+      "resultadoEsperado": "La sesión se mantiene activa y se vuelven a cargar todos los datos de la solicitud y sus documentos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-63",
+      "modulo": "Login",
+      "tipo": "Funcional",
+      "rol": "LECTOR",
+      "titulo": "Registro público de nuevo usuario en Keycloak asigna rol LECTOR",
+      "pasos": "1. En la pantalla de login de Keycloak, usar la opción de registro. 2. Crear una cuenta nueva e ingresar a la aplicación.",
+      "resultadoEsperado": "El usuario accede en modo solo lectura (LECTOR) sin botones de crear, eliminar ni gestión de usuarios.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-64",
+      "modulo": "Autorización",
+      "tipo": "Funcional",
+      "rol": "ADMIN / GESTOR",
+      "titulo": "Reflejar cambio de rol tras cerrar sesión y volver a ingresar",
+      "pasos": "1. Un ADMIN cambia el rol de un usuario de LECTOR a GESTOR. 2. Ese usuario cierra sesión y vuelve a iniciar sesión.",
+      "resultadoEsperado": "Al iniciar sesión nuevamente, el usuario ve habilitadas las acciones de crear y eliminar correspondientes a GESTOR.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-65",
+      "modulo": "Formularios",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Manejar pérdida de conexión de red al guardar una solicitud",
+      "pasos": "1. Completar el formulario de nueva solicitud. 2. Desactivar la red en DevTools (Offline). 3. Presionar 'Guardar'.",
+      "resultadoEsperado": "La aplicación muestra un mensaje de error de conexión, habilita nuevamente el botón y conserva los datos del formulario.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-66",
+      "modulo": "Responsive",
+      "tipo": "Responsive",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Formulario de nueva solicitud usable en móvil (375 px) y tablet (768 px)",
+      "pasos": "1. Abrir /solicitudes/nueva con anchos de 375 px y 768 px. 2. Completar campos, agregar un documento y revisar botones.",
+      "resultadoEsperado": "Los campos se apilan sin superponerse, no hay scroll horizontal y los botones son accesibles.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-67",
+      "modulo": "Usabilidad",
+      "tipo": "Usabilidad",
+      "rol": "Todos los roles",
+      "titulo": "Diferenciar visualmente los 6 estados de solicitud con texto y badge",
+      "pasos": "1. Visualizar en el listado solicitudes con los estados Pendiente, En revisión, Aprobada, Rechazada, Cerrada y Cancelada.",
+      "resultadoEsperado": "Cada estado muestra su etiqueta textual clara acompañada de un badge diferenciado, legible en contraste.",
+      "prioridad": "Baja"
     }
   ]
 }
