@@ -1,6 +1,6 @@
 # Programa Eureka 2026 - QA Automatizador - Semana 4
 
-Proyecto web estático que documenta la ejecución de los 31 casos de prueba de la API REST de solicitudes de la Semana 2, las conclusiones y recomendaciones para el desarrollo, un plan de pruebas para aplicaciones web y una plantilla para registrar casos de prueba.
+Proyecto web estático que documenta la ejecución de los 31 casos de prueba de la API REST de solicitudes de la Semana 2, las conclusiones y recomendaciones para el desarrollo, un plan de pruebas web con 85 casos (WEB-01 a WEB-85) y una plantilla para registrar casos de prueba.
 
 ## Sitio publicado
 
@@ -29,6 +29,19 @@ qa-semana4/
 │   ├── css/
 │   │   └── styles.css
 │   ├── img/
+│   │   ├── LOGO-1.webp
+│   │   └── evidencias-postman/
+│   │       ├── Admin/
+│   │       │   └── admin-01-tc05-tc29-tc30-tc31.png
+│   │       ├── Gestor/
+│   │       │   ├── gestor-01-tc01-a-tc07.png
+│   │       │   ├── gestor-02-tc08-a-tc11.png
+│   │       │   ├── gestor-03-tc12-a-tc16.png
+│   │       │   ├── gestor-04-tc17-a-tc21.png
+│   │       │   ├── gestor-05-tc21-a-tc23.png
+│   │       │   └── gestor-06-tc26-a-tc28.png
+│   │       └── Lector/
+│   │           └── lector-01-tc04-tc06-tc24-tc25.png
 │   └── js/
 │       ├── script.js
 │       ├── tailwind-config.js
@@ -47,7 +60,7 @@ qa-semana4/
 │   └── formato-casos.html
 └── test-data/
     ├── casos-prueba.json
-    └── plan-pruebas-web.json
+    └── plan-pruebas-web.json  # 85 casos: WEB-01 a WEB-85
 ```
 
 ## Contenido incluido
@@ -58,13 +71,13 @@ qa-semana4/
 ### Páginas de contenido
 - `pages/ejecucion-pruebas.html`: resumen de la ejecución, tabla de los casos TC-01 a TC-31 (con requisito y prioridad), matriz de cobertura por requisito, casos propuestos PROP-01 a PROP-22 y evidencias.
 - `pages/conclusiones.html`: conclusiones y recomendaciones para el desarrollador.
-- `pages/plan-pruebas.html`: plan de pruebas web funcionales, responsive, de compatibilidad y rendimiento, con automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle; JMeter se usa para carga concurrente de la página de login y sus recursos, sin repetir los casos funcionales de API.
+- [`pages/plan-pruebas.html`](./pages/plan-pruebas.html): plan de pruebas web con 85 casos (WEB-01 a WEB-85), que cubren pruebas funcionales, responsive, de compatibilidad y rendimiento. Propone automatización mediante IntelliJ IDEA, Cucumber, Selenium WebDriver y Gradle; JMeter se usa para carga concurrente de la página de login y sus recursos, sin repetir los casos funcionales de API.
 - `pages/formato-casos.html`: estructura base para registrar casos de prueba (incluye requisito y prioridad) y un ejemplo real.
 
 ### Componentes y datos
 - `components/`: navbar (con menú hamburguesa en móvil), footer y botón de volver arriba, compartidos por todas las páginas. Se cargan con `assets/js/script.js`; el botón usa `assets/js/scroll-to-top.js`.
 - `test-data/casos-prueba.json`: resumen, requisitos, los 31 casos ejecutados (`casos`) y los casos propuestos aún sin ejecutar (`casosPropuestos`). `assets/js/ejecucion-pruebas.js` los muestra en las tablas, el resumen y la matriz de cobertura.
-- `test-data/plan-pruebas-web.json`: alcance web, criterios, roles, cronograma, herramientas de automatización de interfaz, referencias, casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan.
+- `test-data/plan-pruebas-web.json`: alcance web, criterios, roles, cronograma, herramientas de automatización de interfaz, referencias, los 85 casos WEB y riesgos. `assets/js/plan-pruebas.js` los muestra en la página del plan y permite exportarlos.
 - `assets/js/exportar-word.js`: genera el plan en formato Word (`.doc`) para descargarlo desde la página del plan. Word lo abre directamente.
 
 ## Cómo ejecutar localmente
