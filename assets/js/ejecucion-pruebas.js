@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     const response = await fetch(dataPath);
-    const { resumen, requisitos = [], casos, casosPropuestos = [] } = await response.json();
+    const { resumen, requisitos = [], casos } = await response.json();
 
     setText("resumen-casos", resumen.casos);
     setText("resumen-aprobados", resumen.aprobados);
@@ -47,24 +47,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         </tr>`)
       .join("");
 
-    const propuestos = document.getElementById("tabla-propuestos");
-    if (propuestos) {
-      propuestos.innerHTML = casosPropuestos
-        .map((caso) => `
-          <tr class="hover:bg-slate-50 align-top">
-            <td class="px-3 py-2 font-semibold">${esc(caso.id)}</td>
-            <td class="px-3 py-2">${esc(caso.categoria)}</td>
-            <td class="px-3 py-2">${esc(caso.casoPrueba)}</td>
-            <td class="px-3 py-2">${esc(caso.precondicion)}</td>
-            <td class="px-3 py-2">${esc(caso.pasos)}</td>
-            <td class="px-3 py-2">${esc(caso.resultadoEsperado)}</td>
-            <td class="px-3 py-2">${esc(caso.requisito)}</td>
-            <td class="px-3 py-2">${prioridadBadge(caso.prioridad)}</td>
-            <td class="px-3 py-2">${estadoBadge(caso.estado)}</td>
-          </tr>`)
-        .join("");
-    }
-
     const cobertura = document.getElementById("tabla-cobertura");
     if (cobertura) {
       const ids = (lista, requisito) => lista.filter((c) => c.requisito === requisito).map((c) => c.id);
@@ -76,7 +58,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             <td class="px-3 py-2 font-semibold">${esc(req.id)}</td>
             <td class="px-3 py-2">${esc(req.nombre)}</td>
             <td class="px-3 py-2">${esc(rango(ids(casos, req.id)))}</td>
-            <td class="px-3 py-2">${esc(rango(ids(casosPropuestos, req.id)))}</td>
           </tr>`)
         .join("");
     }
