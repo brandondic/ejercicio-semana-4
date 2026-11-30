@@ -64,7 +64,7 @@
           <div>
             <h3 class="font-semibold text-slate-900 mb-2">Resultado de la corrida local de Newman (29/11/2026)</h3>
             <p>La primera corrida del día fue parcial: 20 solicitudes y 27 aserciones, con TC-08 y TC-10 en <code>502 Bad Gateway</code> y TC-09 en <code>400</code> por la falta de un ID de solicitud. Se detuvo antes de las pruebas de LECTOR y ADMIN.</p>
-            <p class="mt-2">Causa: <code>solicitud-service</code> llamaba a <code>documento-service</code> sin puerto (80) y la conexión era rechazada, porque el servicio escucha en el 8082. Se corrigió <code>DOCUMENTO_SERVICE_URL</code> en <code>docker-compose.yml</code> a <code>http://documento-service:8082</code> y se recrearon los contenedores.</p>
+            <p class="mt-2">Causa: <code>solicitud-service</code> llamaba a <code>documento-service</code> sin puerto (80) y la conexión era rechazada, porque el servicio escucha en el 8082. Se corrigió <code>DOCUMENTO_SERVICE_URL</code> a <code>http://documento-service:8082</code> y se recrearon los contenedores.</p>
             <p class="mt-2">Tras la corrección, la corrida completa con tokens por rol (GESTOR, LECTOR y ADMIN) terminó sin fallos:</p>
             <ul class="list-disc pl-6 mt-2 space-y-1">
               <li>Paso 1 (GESTOR): 20 solicitudes y 27 aserciones, 0 fallidas.</li>
