@@ -19,7 +19,7 @@
       </header>
 
       <section class="content-card p-6 md:p-8 mb-8">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">Resumen</h2>
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Resumen de la ejecución completa (26/11/2026)</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="rounded-xl border border-slate-200 bg-white p-4 text-center">
             <p class="text-3xl font-black text-slate-900" id="resumen-casos">31</p>
@@ -54,7 +54,32 @@
       </section>
 
       <section class="content-card p-6 md:p-8 mb-8">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">Casos de prueba (TC-01 a TC-31)</h2>
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Actualización de autenticación y nueva ejecución (29/11/2026)</h2>
+        <div class="space-y-5 text-slate-700">
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-2">Autenticación en Postman</h3>
+            <p>La colección ahora usa OAuth 2.0 Authorization Code con PKCE y el cliente <code>reclutamiento-api</code>. Al pulsar <strong>Use Token</strong>, Postman aplica el token a las solicitudes que heredan la autorización de la colección; ya no es necesario copiarlo a la variable <code>token</code>.</p>
+            <p class="mt-2">Newman no ejecuta el flujo OAuth interactivo. El script automatizado conserva el cliente <code>reclutamiento-ci</code>, crea una copia temporal con bearer auth y redacta los JWT de los reportes.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-2">Resultado de la corrida local de Newman (29/11/2026)</h3>
+            <p>La primera corrida del día fue parcial: 20 solicitudes y 27 aserciones, con TC-08 y TC-10 en <code>502 Bad Gateway</code> y TC-09 en <code>400</code> por la falta de un ID de solicitud. Se detuvo antes de las pruebas de LECTOR y ADMIN.</p>
+            <p class="mt-2">Causa: <code>solicitud-service</code> llamaba a <code>documento-service</code> sin puerto (80) y la conexión era rechazada, porque el servicio escucha en el 8082. Se corrigió <code>DOCUMENTO_SERVICE_URL</code> en <code>docker-compose.yml</code> a <code>http://documento-service:8082</code> y se recrearon los contenedores.</p>
+            <p class="mt-2">Tras la corrección, la corrida completa con tokens por rol (GESTOR, LECTOR y ADMIN) terminó sin fallos:</p>
+            <ul class="list-disc pl-6 mt-2 space-y-1">
+              <li>Paso 1 (GESTOR): 20 solicitudes y 27 aserciones, 0 fallidas.</li>
+              <li>Paso 2 (LECTOR): 4 solicitudes y 7 aserciones, 0 fallidas.</li>
+              <li>Paso 3: 3 solicitudes y 3 aserciones, 0 fallidas.</li>
+              <li>Paso 4 (ADMIN): 4 solicitudes y 6 aserciones, 0 fallidas.</li>
+              <li>Total: 31 solicitudes y 43 aserciones, 0 fallidas.</li>
+            </ul>
+            <p class="mt-2">La evidencia está en <code>postman/evidencias/reporte-paso1.json</code> a <code>reporte-paso4.json</code>, con los JWT redactados. El reporte histórico del 26/11 se conserva sin cambios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card p-6 md:p-8 mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Casos de prueba de la ejecución completa (TC-01 a TC-31)</h2>
         <p class="md:hidden text-xs text-slate-500 mb-2">Desliza la tabla hacia los lados para ver todas las columnas →</p>
         <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Tabla con desplazamiento horizontal">
           <table class="w-full text-sm text-left border border-slate-200 rounded-lg">
@@ -119,8 +144,60 @@
       </section>
 
       <section class="content-card p-6 md:p-8">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">Evidencias</h2>
-        <p class="text-slate-600">Las capturas de la ejecución se incorporarán en la carpeta <code>assets/img/</code>.</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-2">Evidencias de Postman</h2>
+        <p class="text-slate-600 mb-6">Capturas de la ejecución en Postman, agrupadas por rol. Cada imagen indica los casos de prueba que muestra; pulsa una captura para verla completa.</p>
+
+        <div class="space-y-10">
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900 mb-4">Gestor</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-01-tc01-a-tc07.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-01-tc01-a-tc07.png" alt="Captura de Postman con los casos TC-01 a TC-07 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-01 a TC-07</figcaption>
+              </figure>
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-02-tc08-a-tc11.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-02-tc08-a-tc11.png" alt="Captura de Postman con los casos TC-08 a TC-11 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-08 a TC-11</figcaption>
+              </figure>
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-03-tc12-a-tc16.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-03-tc12-a-tc16.png" alt="Captura de Postman con los casos TC-12 a TC-16 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-12 a TC-16</figcaption>
+              </figure>
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-04-tc17-a-tc21.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-04-tc17-a-tc21.png" alt="Captura de Postman con los casos TC-17 a TC-21 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-17 a TC-21</figcaption>
+              </figure>
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-05-tc21-a-tc23.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-05-tc21-a-tc23.png" alt="Captura de Postman con los casos TC-21 a TC-23 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-21 a TC-23</figcaption>
+              </figure>
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Gestor/gestor-06-tc26-a-tc28.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Gestor/gestor-06-tc26-a-tc28.png" alt="Captura de Postman con los casos TC-26 a TC-28 del rol Gestor" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-26 a TC-28</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900 mb-4">Lector</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Lector/lector-01-tc04-tc06-tc24-tc25.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Lector/lector-01-tc04-tc06-tc24-tc25.png" alt="Captura de Postman con los casos TC-04, TC-06, TC-24 y TC-25 del rol Lector" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-04, TC-06, TC-24 y TC-25</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900 mb-4">Admin</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <figure class="rounded-xl border border-slate-200 bg-white p-3">
+                <a href="../assets/img/evidencias-postman/Admin/admin-01-tc05-tc29-tc30-tc31.png" target="_blank" rel="noopener"><img src="../assets/img/evidencias-postman/Admin/admin-01-tc05-tc29-tc30-tc31.png" alt="Captura de Postman con los casos TC-05, TC-29, TC-30 y TC-31 del rol Admin" loading="lazy" class="w-full rounded-lg border border-slate-100" /></a>
+                <figcaption class="mt-2 text-sm text-slate-600">TC-05, TC-29, TC-30 y TC-31</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 

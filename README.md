@@ -111,5 +111,5 @@ Para detener el servidor, presionar `Ctrl + C` en la terminal.
 
 - Los casos TC-01 a TC-31 están documentados con estado **Aprobado** (31 de 31), según el reporte de ejecución de Newman.
 - Los casos PROP-01 a PROP-22 están propuestos y pendientes de ejecución o de definición de reglas de negocio. Los requisitos (RF/RNF) se infirieron de los casos de la Semana 2 y deben confirmarse con el equipo.
-- Pendiente: captura de la colección en Postman (`assets/img/postman-lector.png`), referenciada en `pages/ejecucion-pruebas.html`.
+- Las capturas de la ejecución en Postman están en `assets/img/evidencias-postman/` (carpetas Gestor, Lector y Admin) y se muestran en `pages/ejecucion-pruebas.html`.
 - Repositorio publicado en GitHub y sitio disponible en [GitHub Pages](https://brandondic.github.io/ejercicio-semana-4/).
