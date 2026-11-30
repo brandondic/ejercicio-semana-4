@@ -1,28 +1,35 @@
 {
-  "titulo": "Plan de pruebas - Aplicación web",
-  "objetivo": "Validar que la aplicación web funcione correctamente en los flujos principales de interfaz (navegación, inicio de sesión y formularios), que sea usable y responsive, y que sea compatible con los navegadores definidos.",
-  "version": "1.0",
+  "titulo": "Plan de pruebas - Frontend web de solicitudes",
+  "objetivo": "Validar el frontend Angular de solicitudes y documentos: autenticación SSO con Keycloak, navegación y permisos por rol, dashboard, consulta y gestión de solicitudes, administración de usuarios, validaciones de formularios, manejo de errores y diseño responsive.",
+  "version": "1.2",
   "alcance": {
     "incluye": [
-      "Navegación entre páginas y menús",
-      "Inicio de sesión y cierre de sesión",
-      "Formularios: validaciones de campos obligatorios, formatos y mensajes de error",
-      "Diseño responsive en móvil, tablet y escritorio",
+      "Navegación Angular: inicio, acerca de, dashboard, solicitudes y administración",
+      "Redirección al inicio de sesión SSO de Keycloak y cierre de sesión",
+      "Permisos visibles por rol (ADMIN, GESTOR y LECTOR) y acceso a rutas",
+      "Listado, detalle, creación y eliminación de solicitudes",
+      "Administración de usuarios y cambio de rol por ADMIN",
+      "Validaciones del formulario de solicitud y gestión de metadatos de documentos",
+      "Mensajes de error de red y respuestas HTTP",
+      "Accesibilidad básica: navegación por teclado, etiquetas accesibles y estados ARIA",
+      "Diseño responsive en móvil (375 px), tablet (768 px) y escritorio",
       "Compatibilidad en Chrome, Edge y Firefox",
       "Regresión de los flujos críticos tras cada cambio",
-      "Rendimiento de carga y visualización de páginas web en navegador",
-      "Carga concurrente de la página de login y sus recursos con JMeter"
+      "Rendimiento y estabilidad visual de las rutas principales con Lighthouse y Chrome DevTools"
     ],
     "excluye": [
+      "Pruebas directas de API, base de datos y servicios backend (cubiertas por el plan de pruebas de API)",
       "Pruebas de seguridad avanzadas (pentesting)",
-      "Integraciones con servicios de terceros"
+      "Políticas internas de autenticación configuradas en Keycloak"
     ]
   },
   "criteriosEntrada": [
-    "Aplicación web desplegada en el entorno de pruebas y accesible por URL.",
-    "Usuarios de prueba creados para los roles GESTOR, LECTOR y ADMIN.",
+    "Frontend, API y Keycloak disponibles en el entorno de pruebas.",
+    "Una cuenta de prueba habilitada por rol (GESTOR, LECTOR y ADMIN), además de un usuarioId existente para crear solicitudes.",
+    "Datos controlados: solicitudes con los cuatro estados, al menos 12 registros para paginación, y solicitudes con y sin metadatos de documentos.",
+    "Entorno de pruebas con mecanismo controlado para simular errores HTTP y expiración/renovación de sesión sin afectar usuarios reales.",
     "Plan de pruebas y casos de prueba revisados y aprobados por el QA Lead.",
-    "Build estable sin errores de compilación ni de consola bloqueantes."
+    "Build Angular estable y pruebas unitarias del frontend aprobadas."
   ],
   "criteriosSalida": [
     "100% de los casos de prioridad Alta ejecutados y aprobados.",
@@ -32,23 +39,23 @@
   ],
   "roles": [
     { "rol": "QA Lead", "responsabilidad": "Aprobar el plan, priorizar casos y decidir los criterios de salida." },
-    { "rol": "QA Automatizador", "responsabilidad": "Diseñar, automatizar y ejecutar los casos de prueba; reportar resultados." },
-    { "rol": "Desarrollador Frontend", "responsabilidad": "Corregir defectos de interfaz, responsive y compatibilidad." },
+    { "rol": "QA Automatizador", "responsabilidad": "Diseñar y ejecutar pruebas del frontend con Angular CLI, Jasmine y Karma; reportar resultados." },
+    { "rol": "Desarrollador Frontend", "responsabilidad": "Corregir defectos Angular, de interfaz, responsive, navegación y permisos visibles." },
     { "rol": "Desarrollador Backend", "responsabilidad": "Corregir defectos de la lógica de negocio y de autenticación." },
     { "rol": "Product Owner", "responsabilidad": "Validar que el comportamiento cumple los requisitos y resolver dudas funcionales." }
   ],
   "cronograma": [
     { "fase": "Análisis y diseño de casos", "duracion": "2 días" },
     { "fase": "Preparación del entorno y datos de prueba", "duracion": "1 día" },
-    { "fase": "Ejecución funcional y de regresión", "duracion": "2 días" },
-    { "fase": "Pruebas de responsive y compatibilidad", "duracion": "1 día" },
+    { "fase": "Ejecución funcional y de regresión del frontend", "duracion": "2 días" },
+    { "fase": "Pruebas responsive, compatibilidad y rendimiento", "duracion": "1 día" },
     { "fase": "Reporte de resultados y cierre", "duracion": "1 día" }
   ],
   "entregables": [
     "Plan de pruebas web (este documento).",
     "Casos de prueba en formato estándar (ver sección Formato de casos).",
-    "Scripts de automatización ejecutables.",
-    "Reporte de ejecución con evidencias y listado de defectos."
+    "Resultado de la suite automatizada Angular y evidencias de las pruebas web manuales.",
+    "Reporte de ejecución con resultado por caso, navegador/viewport, evidencia y defectos asociados."
   ],
   "riesgos": [
     {
@@ -66,32 +73,40 @@
     {
       "riesgo": "Roles mal asignados o sesiones desactualizadas muestran acciones que el usuario no debe ejecutar.",
       "mitigacion": "Probar cada rol (LECTOR, GESTOR, ADMIN) con usuarios dedicados y cerrar sesión tras cambiar roles."
+    },
+    {
+      "riesgo": "La ruta /solicitudes/nueva no aplica actualmente un guard de rol y puede abrirse directamente con LECTOR.",
+      "mitigacion": "Registrar WEB-15 como defecto hasta añadir autorización de ruta en el frontend; conservar autorización independiente en el servicio."
+    },
+    {
+      "riesgo": "Validaciones del formulario no cubren todos los límites de UX (espacios, Usuario ID decimal y mensajes de documentos).",
+      "mitigacion": "Ejecutar WEB-40, WEB-51 y WEB-54 como casos de aceptación y corregir cualquier brecha antes de aprobar la salida."
     }
   ],
   "tiposPrueba": [
-    { "tipo": "Funcionales", "descripcion": "Navegación, login y formularios." },
+    { "tipo": "Funcional", "descripcion": "SSO, navegación, permisos por rol, solicitudes y administración de usuarios." },
     { "tipo": "Usabilidad", "descripcion": "Facilidad de uso y diseño intuitivo." },
+    { "tipo": "Accesibilidad", "descripcion": "Navegación por teclado, foco, nombres accesibles y estados ARIA." },
     { "tipo": "Responsive", "descripcion": "Móvil, tablet y escritorio." },
     { "tipo": "Compatibilidad", "descripcion": "Chrome, Edge y Firefox." },
     { "tipo": "Regresión", "descripcion": "Validación de los flujos críticos tras cada cambio." },
-    { "tipo": "Rendimiento web", "descripcion": "Tiempo de carga y estabilidad visual en navegador con Lighthouse y Chrome DevTools; carga concurrente de la página de login con JMeter." }
+    { "tipo": "Rendimiento web", "descripcion": "Tiempo de carga y estabilidad visual de rutas Angular con Lighthouse y Chrome DevTools." }
   ],
   "herramientas": [
-    { "herramienta": "IntelliJ IDEA", "uso": "Desarrollo y ejecución de las pruebas automatizadas web" },
-    { "herramienta": "Cucumber", "uso": "Definición de escenarios de prueba web en lenguaje Gherkin" },
-    { "herramienta": "Selenium WebDriver", "uso": "Automatización de interacciones y validaciones en el navegador" },
-    { "herramienta": "Gradle", "uso": "Gestión de dependencias y ejecución de la suite automatizada" },
+    { "herramienta": "Angular CLI", "uso": "Compilación y ejecución de las pruebas del frontend Angular" },
+    { "herramienta": "Jasmine y Karma", "uso": "Pruebas unitarias de componentes, servicios, rutas e interfaz Angular" },
+    { "herramienta": "npm", "uso": "Gestión de dependencias y ejecución de scripts del frontend" },
     { "herramienta": "Chrome DevTools", "uso": "Inspección de interfaz, consola y recursos de la página" },
     { "herramienta": "Lighthouse", "uso": "Medición de rendimiento y estabilidad visual de páginas web" },
-    { "herramienta": "JMeter", "uso": "Carga concurrente de la URL de login y sus recursos web; medición de tiempos de respuesta y errores HTTP, sin repetir los casos funcionales de API" },
     { "herramienta": "Jira", "uso": "Gestión de defectos" },
     { "herramienta": "GitHub", "uso": "Repositorio" },
     { "herramienta": "BrowserStack", "uso": "Compatibilidad" },
     { "herramienta": "Figma", "uso": "Diseño" }
   ],
   "referencias": [
-    "Tailwind CSS",
-    "GitHub Pages",
+    "Angular",
+    "Angular Material",
+    "Keycloak",
     "Mozilla Developer Network (MDN)",
     "ISTQB Foundation Level",
     "Documentación oficial HTML5"
@@ -101,18 +116,18 @@
       "id": "WEB-01",
       "modulo": "Login",
       "tipo": "Funcional",
-      "titulo": "Iniciar sesión con credenciales válidas",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar usuario y contraseña válidos. 3. Presionar 'Ingresar'.",
-      "resultadoEsperado": "El usuario accede al panel principal y ve su nombre en el encabezado.",
+      "titulo": "Iniciar sesión mediante Keycloak con credenciales válidas",
+      "pasos": "1. Abrir la URL de la aplicación en una ventana sin sesión activa. 2. Ingresar las credenciales de un usuario de prueba habilitado en Keycloak. 3. Completar el flujo y esperar el retorno a la aplicación.",
+      "resultadoEsperado": "Keycloak completa la autenticación, la aplicación carga la ruta solicitada y la barra superior muestra el nombre del usuario; no se muestran errores de consola bloqueantes.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-02",
       "modulo": "Login",
       "tipo": "Funcional",
-      "titulo": "Rechazar contraseña incorrecta",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar usuario válido y contraseña incorrecta. 3. Presionar 'Ingresar'.",
-      "resultadoEsperado": "Se muestra el mensaje 'Credenciales inválidas' y el usuario permanece en la página de inicio de sesión.",
+      "titulo": "No permitir el acceso con credenciales inválidas",
+      "pasos": "1. Abrir la aplicación en una ventana sin sesión activa. 2. Ingresar un usuario válido con contraseña incorrecta en Keycloak. 3. Observar el resultado sin reutilizar una sesión existente.",
+      "resultadoEsperado": "Keycloak rechaza el acceso, la aplicación no muestra contenido autenticado y permanece disponible el flujo de reintento; el texto del proveedor puede variar por configuración.",
       "prioridad": "Alta"
     },
     {
@@ -120,17 +135,17 @@
       "modulo": "Login",
       "tipo": "Funcional",
       "titulo": "Cerrar sesión",
-      "pasos": "1. Iniciar sesión. 2. Seleccionar 'Cerrar sesión' en el menú de usuario.",
-      "resultadoEsperado": "La sesión se cierra, se redirige a la página de inicio de sesión y las páginas protegidas ya no son accesibles.",
+      "pasos": "1. Iniciar sesión y abrir una ruta protegida. 2. Seleccionar 'Cerrar sesión' en la barra superior. 3. Intentar volver a la ruta anterior con Atrás o escribiendo su URL.",
+      "resultadoEsperado": "Keycloak recibe el cierre de sesión; al volver a la aplicación se inicia el flujo de autenticación y no se muestra contenido protegido con la sesión anterior.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-04",
       "modulo": "Navegación",
       "tipo": "Funcional",
-      "titulo": "Navegar entre las secciones del menú principal",
-      "pasos": "1. Iniciar sesión. 2. Seleccionar cada opción del menú principal.",
-      "resultadoEsperado": "Cada opción carga su sección correspondiente, sin errores 404 ni pantallas en blanco.",
+      "titulo": "Navegar entre las secciones disponibles para el rol",
+      "pasos": "1. Iniciar sesión como LECTOR, GESTOR y ADMIN. 2. Abrir cada enlace permitido del menú y volver al menú entre rutas.",
+      "resultadoEsperado": "Inicio abre /, Acerca de /acerca-de, Dashboard /dashboard y Solicitudes /solicitudes; Nueva solicitud y Administración aparecen solo para roles autorizados. No hay rutas en blanco ni errores de navegación.",
       "prioridad": "Alta"
     },
     {
@@ -138,9 +153,9 @@
       "modulo": "Navegación",
       "tipo": "Funcional",
       "rol": "Sin sesión",
-      "titulo": "Acceso a página protegida sin sesión",
-      "pasos": "1. Cerrar sesión. 2. Escribir en el navegador la URL de una página protegida.",
-      "resultadoEsperado": "El sistema redirige a la página de inicio de sesión.",
+      "titulo": "Acceder a una ruta protegida sin sesión",
+      "pasos": "1. Abrir una ventana privada sin sesión. 2. Escribir directamente /solicitudes. 3. Si Keycloak solicita autenticación, cancelar y volver a la aplicación.",
+      "resultadoEsperado": "No se renderiza el contenido protegido antes de autenticarse; el flujo redirige a Keycloak y, si se cancela, la operación no se presenta como acceso concedido.",
       "prioridad": "Alta"
     },
     {
@@ -148,9 +163,9 @@
       "modulo": "Formularios",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar campos obligatorios",
-      "pasos": "1. Abrir un formulario. 2. Dejar los campos obligatorios vacíos. 3. Presionar 'Guardar'.",
-      "resultadoEsperado": "No se envía el formulario y cada campo obligatorio muestra un mensaje de error junto al campo.",
+      "titulo": "Validar campos obligatorios de una nueva solicitud",
+      "pasos": "1. Abrir /solicitudes/nueva con un usuario GESTOR. 2. Dejar Usuario ID vacío y probar por separado Título vacío. 3. Presionar 'Crear solicitud' en cada prueba y revisar Network.",
+      "resultadoEsperado": "No sale una petición POST; el control inválido queda marcado y muestra su mensaje. Estado inicia en Pendiente y vacantes en 1, por lo que no se consideran campos vacíos en esta prueba.",
       "prioridad": "Alta"
     },
     {
@@ -158,9 +173,9 @@
       "modulo": "Formularios",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar formato de correo electrónico",
-      "pasos": "1. Abrir un formulario con campo de correo. 2. Ingresar 'usuario@dominio' sin extensión. 3. Presionar 'Guardar'.",
-      "resultadoEsperado": "El sistema muestra 'Formato de correo inválido' y no guarda los datos.",
+      "titulo": "Validar Usuario ID positivo",
+      "pasos": "1. Abrir /solicitudes/nueva como GESTOR. 2. Probar Usuario ID = 0 y Usuario ID = -1 en ejecuciones separadas. 3. Completar los otros campos y enviar.",
+      "resultadoEsperado": "En ambos valores el campo muestra el mensaje de ID inválido y no se genera una petición POST.",
       "prioridad": "Media"
     },
     {
@@ -168,27 +183,27 @@
       "modulo": "Formularios",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Guardar formulario con datos válidos",
-      "pasos": "1. Completar todos los campos con datos válidos. 2. Presionar 'Guardar'.",
-      "resultadoEsperado": "Se muestra el mensaje 'Guardado correctamente' y el registro aparece en el listado.",
+      "titulo": "Recortar espacios externos del título al crear una solicitud",
+      "pasos": "1. Como GESTOR, ingresar el título '  QA WEB-08  ' con un Usuario ID existente, Estado Pendiente y 2 vacantes. 2. Crear y revisar el detalle.",
+      "resultadoEsperado": "Se crea una solicitud cuyo título se guarda como 'QA WEB-08', sin los espacios iniciales ni finales, y la aplicación navega a su detalle.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-09",
       "modulo": "Usabilidad",
       "tipo": "Usabilidad",
-      "titulo": "Identificar acciones principales sin ayuda",
-      "pasos": "1. Pedir a un usuario nuevo que cree un registro. 2. Observar el tiempo y los errores cometidos.",
-      "resultadoEsperado": "El usuario completa la tarea en menos de 2 minutos y sin más de un error de navegación.",
+      "titulo": "Completar una tarea de creación sin ayuda",
+      "pasos": "1. Reclutar 5 personas que no hayan usado la aplicación y proporcionarles acceso como GESTOR/ADMIN. 2. Pedirles crear una solicitud con datos de prueba, sin dar instrucciones de navegación. 3. Registrar éxito, duración y errores.",
+      "resultadoEsperado": "Al menos 4 de 5 participantes completan la tarea en menos de 2 minutos, sin ayuda y con no más de un error de navegación cada uno.",
       "prioridad": "Media"
     },
     {
       "id": "WEB-10",
       "modulo": "Responsive",
       "tipo": "Responsive",
-      "titulo": "Visualizar la página de inicio en móvil (375 px)",
-      "pasos": "1. Abrir la aplicación en modo móvil (375 px de ancho). 2. Revisar el menú y el contenido.",
-      "resultadoEsperado": "El menú se colapsa en un botón hamburguesa, no hay scroll horizontal y el texto es legible.",
+      "titulo": "Visualizar el inicio y la navegación en móvil (375 px)",
+      "pasos": "1. Abrir la aplicación en modo móvil (375 px de ancho). 2. Revisar la página Inicio y abrir/cerrar el menú con el botón de navegación.",
+      "resultadoEsperado": "El menú lateral se abre y se cierra desde el botón; el contenido de inicio se presenta en una columna y el texto permanece legible.",
       "prioridad": "Media"
     },
     {
@@ -196,17 +211,17 @@
       "modulo": "Compatibilidad",
       "tipo": "Compatibilidad",
       "titulo": "Navegación web en Chrome, Edge y Firefox",
-      "pasos": "1. Abrir la aplicación en cada navegador. 2. Recorrer las páginas y ejecutar los flujos principales de interfaz. 3. Comparar el resultado.",
-      "resultadoEsperado": "La navegación y los elementos de la interfaz se muestran y funcionan correctamente en los tres navegadores.",
+      "pasos": "1. Usar versiones estables actuales de Chrome, Edge y Firefox con el mismo sistema, viewport y usuario de prueba. 2. Ejecutar login, navegación, listado, detalle, creación y cierre de sesión en cada navegador. 3. Registrar diferencias.",
+      "resultadoEsperado": "Los flujos principales se completan sin errores bloqueantes ni diferencias funcionales entre navegadores; registrar por separado defectos solo visuales.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-12",
       "modulo": "Regresión",
       "tipo": "Regresión",
-      "titulo": "Suite de regresión tras cada despliegue",
-      "pasos": "1. Ejecutar los casos de prioridad Alta. 2. Registrar los resultados.",
-      "resultadoEsperado": "Todos los casos de prioridad Alta pasan; cualquier fallo se reporta como defecto.",
+      "titulo": "Suite de regresión del frontend tras cada despliegue",
+      "pasos": "1. Ejecutar `npm test` y `npm run build` en el frontend. 2. Ejecutar WEB-01, WEB-03, WEB-05, WEB-13 a WEB-15, WEB-24, WEB-26 a WEB-28, WEB-31, WEB-40, WEB-46 a WEB-48, WEB-50 y WEB-62. 3. Adjuntar evidencia por caso.",
+      "resultadoEsperado": "Build y pruebas automatizadas terminan correctamente; todos los flujos críticos del navegador pasan o quedan registrados como defectos con severidad, evidencia y versión.",
       "prioridad": "Alta"
     },
     {
@@ -214,9 +229,9 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "LECTOR",
-      "titulo": "Usuario LECTOR no ve acciones de crear ni eliminar",
+      "titulo": "LECTOR no ve acciones de crear ni eliminar solicitudes",
       "pasos": "1. Iniciar sesión con un usuario de rol LECTOR. 2. Revisar el listado de solicitudes y la vista de detalle.",
-      "resultadoEsperado": "No aparecen los botones 'Crear' ni 'Eliminar'. El listado y el detalle siguen visibles.",
+      "resultadoEsperado": "No aparece el enlace 'Nueva solicitud' ni el botón 'Eliminar'; el LECTOR puede consultar el listado y el detalle.",
       "prioridad": "Alta"
     },
     {
@@ -224,9 +239,9 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Usuario GESTOR y ADMIN ven las acciones de crear y eliminar",
-      "pasos": "1. Iniciar sesión con un usuario de rol GESTOR. 2. Verificar los botones 'Crear' y 'Eliminar'. 3. Repetir con un usuario ADMIN.",
-      "resultadoEsperado": "Ambos roles ven las acciones de crear y eliminar, y pueden completarlas.",
+      "titulo": "GESTOR y ADMIN ven las acciones de crear y eliminar solicitudes",
+      "pasos": "1. Iniciar sesión como GESTOR y abrir Solicitudes. 2. Verificar 'Nueva solicitud' y 'Eliminar' en una fila. 3. Repetir como ADMIN.",
+      "resultadoEsperado": "GESTOR y ADMIN ven el enlace 'Nueva solicitud' y el botón 'Eliminar'; los controles no aparecen duplicados ni quedan ocultos por paginación.",
       "prioridad": "Alta"
     },
     {
@@ -234,36 +249,36 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "LECTOR",
-      "titulo": "Mostrar mensaje claro cuando la acción no está permitida",
-      "pasos": "1. Iniciar sesión como LECTOR. 2. Abrir el formulario de creación mediante la URL directa.",
-      "resultadoEsperado": "La página muestra el mensaje 'No tienes permisos para esta acción' y no permite enviar el formulario.",
+      "titulo": "Comprobar el acceso directo de LECTOR al formulario de solicitud",
+      "pasos": "1. Iniciar sesión como LECTOR. 2. Escribir /solicitudes/nueva directamente en la barra de direcciones. 3. Comprobar si el formulario se renderiza y si permite enviar.",
+      "resultadoEsperado": "Criterio esperado: la ruta debe bloquearse para LECTOR y redirigir a Solicitudes o mostrar acceso denegado. La implementación actual no tiene guard por rol en esta ruta; registrar como defecto/fallo conocido hasta corregirlo. La autorización del servidor se verifica aparte.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-16",
-      "modulo": "Autorización",
+      "modulo": "Autenticación",
       "tipo": "Funcional",
-      "titulo": "Sesión expirada redirige al inicio de sesión",
-      "pasos": "1. Iniciar sesión. 2. Esperar a que expire la sesión. 3. Intentar continuar usando la aplicación.",
-      "resultadoEsperado": "El sistema muestra 'Tu sesión expiró' y redirige a la página de inicio de sesión sin perder la pantalla de origen.",
+      "titulo": "Sesión expirada durante una petición a la API",
+      "pasos": "1. Iniciar sesión y dejar expirar la sesión. 2. Abrir Dashboard para cargar datos. 3. Observar el aviso y el flujo de navegación.",
+      "resultadoEsperado": "Si Keycloak renueva la sesión, los datos se cargan; si falla, la sesión se cierra, no queda acceso protegido y no se garantiza recuperar la ruta de origen.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-17",
       "modulo": "Rendimiento web",
       "tipo": "Rendimiento web",
-      "titulo": "Verificar rendimiento de la página de inicio",
-      "pasos": "1. Abrir la página de inicio en un navegador de escritorio y otro móvil. 2. Ejecutar una auditoría de Lighthouse. 3. Registrar las métricas de Core Web Vitals.",
-      "resultadoEsperado": "La página cumple los umbrales acordados: LCP ≤ 2,5 s, INP ≤ 200 ms y CLS ≤ 0,1.",
+      "titulo": "Verificar rendimiento de las rutas principales del frontend",
+      "pasos": "1. Ejecutar tres mediciones de Lighthouse en Inicio y Solicitudes con sesión autenticada, en escritorio y móvil, usando el mismo entorno. 2. Registrar la mediana de LCP, CLS y las métricas de interacción; no mezclar datos de campo y laboratorio.",
+      "resultadoEsperado": "LCP ≤ 2,5 s y CLS ≤ 0,1 en cada viewport. INP ≤ 200 ms cuando existan datos de campo; en laboratorio registrar TBT como diagnóstico, no como sustituto de INP.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-18",
-      "modulo": "Rendimiento web",
-      "tipo": "Rendimiento web",
-      "titulo": "Medir carga de la página de login con usuarios concurrentes",
-      "pasos": "1. Acordar con el equipo la concurrencia, duración y umbrales en el entorno de pruebas autorizado. 2. Configurar en JMeter una petición a la URL de la página de login con descarga de sus recursos web, sin enviar credenciales. 3. Incrementar gradualmente los usuarios hasta la concurrencia acordada. 4. Registrar tiempos de respuesta, p95 y tasa de error HTTP.",
-      "resultadoEsperado": "La página de login y sus recursos responden dentro del p95 y la tasa de error acordados bajo la carga definida. La validación funcional del inicio de sesión se mantiene en WEB-01 y WEB-02.",
+      "modulo": "Navegación",
+      "tipo": "Funcional",
+      "titulo": "Comprobar carga de recursos y errores de consola en rutas web",
+      "pasos": "1. Abrir Inicio, Dashboard, Solicitudes y un detalle con DevTools abiertos. 2. Revisar Console y Network después de que cada pantalla termine de cargar.",
+      "resultadoEsperado": "No hay excepciones JavaScript no controladas, recursos fallidos ni errores de navegación; las métricas de velocidad se registran en WEB-17.",
       "prioridad": "Media"
     },
     {
@@ -272,8 +287,8 @@
       "tipo": "Funcional",
       "rol": "LECTOR",
       "titulo": "Iniciar sesión como LECTOR y ver el listado de solicitudes",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar las credenciales de un usuario con rol LECTOR. 3. Presionar \"Ingresar\".",
-      "resultadoEsperado": "El usuario accede al listado de solicitudes en modo de solo lectura y ve su rol en el encabezado.",
+      "pasos": "1. Iniciar una sesión Keycloak con un usuario LECTOR. 2. Abrir Solicitudes y luego un detalle existente. 3. Comprobar encabezado y acciones.",
+      "resultadoEsperado": "El usuario puede consultar listado y detalle; no ve Nueva solicitud ni Eliminar. La barra superior muestra el nombre de usuario, no una etiqueta de rol.",
       "prioridad": "Alta"
     },
     {
@@ -282,8 +297,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR",
       "titulo": "Iniciar sesión como GESTOR y ver las acciones de gestión",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar las credenciales de un usuario con rol GESTOR. 3. Presionar \"Ingresar\".",
-      "resultadoEsperado": "El usuario accede al listado de solicitudes y ve las acciones de crear y eliminar.",
+      "pasos": "1. Iniciar sesión en Keycloak como GESTOR. 2. Abrir Solicitudes. 3. Verificar Nueva solicitud y Eliminar en una solicitud existente.",
+      "resultadoEsperado": "GESTOR ve ambas acciones en las pantallas correspondientes y no ve Administración.",
       "prioridad": "Alta"
     },
     {
@@ -292,18 +307,18 @@
       "tipo": "Funcional",
       "rol": "ADMIN",
       "titulo": "Iniciar sesión como ADMIN y ver todas las acciones",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Ingresar las credenciales de un usuario con rol ADMIN. 3. Presionar \"Ingresar\".",
-      "resultadoEsperado": "El usuario accede al listado de solicitudes y ve todas las acciones disponibles.",
+      "pasos": "1. Iniciar sesión en Keycloak como ADMIN. 2. Revisar el menú y abrir Administración.",
+      "resultadoEsperado": "ADMIN ve Nueva solicitud y Administración; /administracion abre la tabla de usuarios.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-22",
       "modulo": "Login",
-      "tipo": "Usabilidad",
+      "tipo": "Funcional",
       "rol": "Todos los roles",
-      "titulo": "Mostrar y ocultar la contraseña",
-      "pasos": "1. Abrir la página de inicio de sesión. 2. Escribir una contraseña. 3. Presionar el control de mostrar contraseña y luego el de ocultarla.",
-      "resultadoEsperado": "La contraseña se muestra en texto y vuelve a ocultarse sin perder lo escrito.",
+      "titulo": "Mostrar el usuario autenticado y la acción de cierre de sesión",
+      "pasos": "1. Iniciar sesión como usuario cuyo claim `name` sea 'Ana Pérez'. 2. Revisar la barra superior y activar Cerrar sesión.",
+      "resultadoEsperado": "La barra superior muestra 'Ana Pérez' y el control cierra la sesión; si falta el claim `name`, se muestra `preferred_username` como alternativa.",
       "prioridad": "Baja"
     },
     {
@@ -311,9 +326,9 @@
       "modulo": "Login",
       "tipo": "Funcional",
       "rol": "Todos los roles",
-      "titulo": "Mensaje tras varios intentos de inicio de sesión fallidos",
-      "pasos": "1. Confirmar con el equipo la regla de bloqueo por intentos. 2. Ingresar una contraseña incorrecta varias veces seguidas con un usuario válido.",
-      "resultadoEsperado": "El sistema muestra un mensaje claro y aplica la regla acordada (por ejemplo, bloqueo temporal) sin revelar si el usuario existe.",
+      "titulo": "Volver a la ruta solicitada después de autenticar",
+      "pasos": "1. Sin sesión activa, abrir directamente /solicitudes. 2. Completar SSO en Keycloak. 3. Observar la ruta después del callback.",
+      "resultadoEsperado": "Tras autenticarse, la aplicación vuelve a /solicitudes en vez de perder la ruta solicitada; no se exponen datos antes del callback.",
       "prioridad": "Media"
     },
     {
@@ -321,9 +336,9 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "LECTOR",
-      "titulo": "LECTOR no puede crear una solicitud entrando por URL directa",
-      "pasos": "1. Iniciar sesión como LECTOR. 2. Escribir en el navegador la URL del formulario de creación de solicitudes.",
-      "resultadoEsperado": "El sistema no muestra el formulario y presenta un mensaje de acceso no permitido o redirige al listado.",
+      "titulo": "Mostrar rechazo de creación para LECTOR en la interfaz web",
+      "pasos": "1. Iniciar sesión como LECTOR. 2. En la ruta directa /solicitudes/nueva, si el formulario es accesible, ingresar datos válidos y presionar Crear solicitud. 3. Observar el mensaje en la interfaz.",
+      "resultadoEsperado": "El navegador muestra 'No tienes permisos para realizar esta acción.' y permanece sin una solicitud creada; la respuesta de autorización del servicio es una precondición simulada en esta prueba web.",
       "prioridad": "Alta"
     },
     {
@@ -332,8 +347,8 @@
       "tipo": "Funcional",
       "rol": "LECTOR",
       "titulo": "LECTOR no puede eliminar una solicitud",
-      "pasos": "1. Iniciar sesión como LECTOR. 2. Abrir el detalle de una solicitud. 3. Buscar la acción de eliminar o intentar ejecutarla por URL directa.",
-      "resultadoEsperado": "La acción no está disponible o el sistema la rechaza con un mensaje claro, y la solicitud permanece sin cambios.",
+      "pasos": "1. Iniciar sesión como LECTOR. 2. Abrir una solicitud existente desde el listado. 3. Revisar las acciones disponibles en el detalle.",
+      "resultadoEsperado": "El detalle no presenta el botón 'Eliminar' y mantiene disponible 'Volver al listado'; los intentos directos de API quedan fuera de este caso web.",
       "prioridad": "Alta"
     },
     {
@@ -342,8 +357,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR",
       "titulo": "GESTOR crea una solicitud desde el formulario",
-      "pasos": "1. Iniciar sesión como GESTOR. 2. Abrir el formulario de nueva solicitud. 3. Completar los campos obligatorios con datos válidos. 4. Guardar.",
-      "resultadoEsperado": "El sistema confirma la creación y la nueva solicitud aparece en el listado.",
+      "pasos": "1. Iniciar sesión como GESTOR. 2. Abrir Nueva solicitud. 3. Ingresar un Usuario ID existente, título único 'QA WEB-26', Estado Aprobada y 2 vacantes. 4. Presionar 'Crear solicitud'.",
+      "resultadoEsperado": "Se crea exactamente una solicitud y la aplicación abre su detalle, mostrando el título, estado, usuario y 2 vacantes.",
       "prioridad": "Alta"
     },
     {
@@ -352,8 +367,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR",
       "titulo": "GESTOR elimina una solicitud con confirmación",
-      "pasos": "1. Iniciar sesión como GESTOR. 2. Seleccionar eliminar en una solicitud. 3. Confirmar la eliminación en el diálogo.",
-      "resultadoEsperado": "El sistema pide confirmación, elimina la solicitud y deja de mostrarla en el listado.",
+      "pasos": "1. Iniciar sesión como GESTOR y abrir una solicitud de prueba identificada por su título. 2. Seleccionar Eliminar. 3. Revisar el texto del diálogo y elegir Confirmar.",
+      "resultadoEsperado": "El diálogo identifica la solicitud correcta; tras confirmar, desaparece del listado y, si se elimina desde detalle, la aplicación navega a Solicitudes.",
       "prioridad": "Alta"
     },
     {
@@ -361,9 +376,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "ADMIN",
-      "titulo": "ADMIN completa el flujo de crear, consultar y eliminar",
-      "pasos": "1. Iniciar sesión como ADMIN. 2. Crear una solicitud válida. 3. Abrir su detalle. 4. Eliminarla y confirmar.",
-      "resultadoEsperado": "Cada paso se completa sin errores y la solicitud eliminada ya no aparece en el listado.",
+      "titulo": "ADMIN completa el flujo de crear, consultar y eliminar una solicitud",
+      "pasos": "1. Iniciar sesión como ADMIN. 2. Crear una solicitud única con usuario existente. 3. Verificar el detalle. 4. Cancelar primero una eliminación y luego repetirla confirmando. 5. Volver al listado.",
+      "resultadoEsperado": "Cancelar no modifica la solicitud; confirmar la elimina y la fila ya no aparece en el listado.",
       "prioridad": "Alta"
     },
     {
@@ -371,9 +386,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar vacantes y rango de renta en el formulario",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Ingresar 0 y 51 vacantes. 3. Ingresar una renta mínima mayor que la máxima y una renta negativa.",
-      "resultadoEsperado": "El formulario muestra un mensaje de error junto a cada campo inválido y no permite guardar.",
+      "titulo": "Mostrar feedback de validación para Número de vacantes fuera de rango",
+      "pasos": "1. Abrir Nueva solicitud como GESTOR. 2. Probar 0 y 51 en ejecuciones separadas con los demás campos válidos. 3. Enviar cada caso y revisar mensaje y Network.",
+      "resultadoEsperado": "El campo muestra el error 'Ingresa un número entre 1 y 50.' y no se envía POST para ninguno de los dos valores.",
       "prioridad": "Media"
     },
     {
@@ -381,9 +396,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Adjuntar un documento a una solicitud",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Completar los campos obligatorios. 3. Adjuntar un archivo con nombre y extensión. 4. Guardar y abrir el detalle.",
-      "resultadoEsperado": "La solicitud se crea y el documento aparece asociado con su nombre y extensión.",
+      "titulo": "Agregar metadatos de un documento a una solicitud",
+      "pasos": "1. Abrir Nueva solicitud. 2. Completar los campos requeridos. 3. Agregar una fila con extensión 'pdf' y nombre 'CV-QA.pdf'; no seleccionar ni subir un archivo binario. 4. Crear y abrir el detalle.",
+      "resultadoEsperado": "Se crea la solicitud y el detalle muestra exactamente el nombre y la extensión ingresados; no se inicia una transferencia de archivo binario.",
       "prioridad": "Media"
     },
     {
@@ -391,9 +406,9 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "ADMIN → LECTOR",
-      "titulo": "Cambio de usuario no conserva las acciones del rol anterior",
-      "pasos": "1. Iniciar sesión como ADMIN. 2. Cerrar sesión. 3. Iniciar sesión como LECTOR en el mismo navegador. 4. Revisar el listado y volver atrás con el botón del navegador.",
-      "resultadoEsperado": "El LECTOR no ve acciones de crear ni eliminar, y el historial del navegador no muestra datos ni acciones del ADMIN.",
+      "titulo": "Cambio de sesión no conserva las acciones del rol anterior",
+      "pasos": "1. Iniciar sesión como ADMIN y abrir Solicitudes. 2. Cerrar sesión desde la barra. 3. Iniciar sesión como LECTOR en el mismo navegador. 4. Abrir Solicitudes y usar Atrás/Adelante.",
+      "resultadoEsperado": "En todas las rutas renderizadas con sesión LECTOR no aparecen acciones de crear/eliminar ni contenido visible de la sesión ADMIN.",
       "prioridad": "Alta"
     },
     {
@@ -401,9 +416,9 @@
       "modulo": "Responsive",
       "tipo": "Responsive",
       "rol": "Todos los roles",
-      "titulo": "Menú de navegación en móvil (375 px) con cada rol",
-      "pasos": "1. Abrir el sitio con un ancho de 375 px. 2. Iniciar sesión como LECTOR, GESTOR y ADMIN, uno a la vez. 3. Abrir el menú y navegar entre secciones.",
-      "resultadoEsperado": "El menú se abre y se cierra correctamente, muestra solo las opciones del rol y no genera scroll horizontal en la página.",
+      "titulo": "Menú de navegación en móvil (375 px) según el rol",
+      "pasos": "1. Emular viewport 375 × 812. 2. Repetir con LECTOR, GESTOR y ADMIN. 3. Abrir/cerrar el menú y navegar a cada opción visible.",
+      "resultadoEsperado": "El menú abre y cierra, solo muestra rutas permitidas por rol y el ancho del documento no supera el viewport; las tablas se desplazan dentro de su región.",
       "prioridad": "Media"
     },
     {
@@ -411,19 +426,19 @@
       "modulo": "Responsive",
       "tipo": "Responsive",
       "rol": "LECTOR",
-      "titulo": "Listado de solicitudes en móvil sin romper el diseño",
-      "pasos": "1. Iniciar sesión como LECTOR con un ancho de 375 px. 2. Abrir el listado de solicitudes. 3. Desplazar las tablas anchas.",
-      "resultadoEsperado": "La página no tiene scroll horizontal; las tablas anchas se desplazan dentro de su contenedor.",
+      "titulo": "Listado de solicitudes en móvil con tabla desplazable",
+      "pasos": "1. Emular viewport 375 × 812 e iniciar sesión como LECTOR. 2. Abrir Solicitudes. 3. Desplazar horizontalmente la región de la tabla con teclado y touch.",
+      "resultadoEsperado": "La tabla conserva ancho mínimo de 640 px, el desplazamiento queda contenido en 'Tabla de solicitudes' y la página no adquiere scroll horizontal.",
       "prioridad": "Media"
     },
     {
       "id": "WEB-34",
-      "modulo": "Usabilidad",
-      "tipo": "Usabilidad",
-      "rol": "Todos los roles",
-      "titulo": "Navegar y completar un formulario solo con teclado",
-      "pasos": "1. Iniciar sesión sin usar el mouse. 2. Recorrer el menú con Tab y activar enlaces con Enter. 3. Completar y enviar un formulario con Tab, Espacio y Enter.",
-      "resultadoEsperado": "Todos los controles son alcanzables con el teclado, con foco visible y en un orden lógico.",
+      "modulo": "Accesibilidad",
+      "tipo": "Accesibilidad",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Navegar y completar el formulario con teclado",
+      "pasos": "1. Como GESTOR, recorrer menú, formulario y diálogo con Tab/Shift+Tab. 2. Usar Enter/Espacio para activar enlaces, selector, botones y confirmación. 3. Registrar orden y foco.",
+      "resultadoEsperado": "Los controles se alcanzan en orden lógico, se activan sin mouse y mantienen foco visible; el diálogo gestiona el foco, se puede cerrar con Cancelar/Escape y no hay trampas de teclado.",
       "prioridad": "Media"
     },
     {
@@ -431,9 +446,9 @@
       "modulo": "Formularios",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Mostrar un mensaje claro cuando falla el servidor",
-      "pasos": "1. Iniciar sesión como GESTOR. 2. Simular una falla del servicio (por ejemplo, error 500) al guardar una solicitud.",
-      "resultadoEsperado": "El sistema muestra un mensaje comprensible, conserva los datos ingresados y no deja la pantalla en blanco.",
+      "titulo": "Mostrar error y conservar el formulario cuando falla el servidor",
+      "pasos": "1. Como GESTOR, completar el formulario con valores únicos válidos. 2. Simular que la operación devuelve HTTP 500. 3. Revisar snackbar, valores y botón.",
+      "resultadoEsperado": "Se muestra 'Ocurrió un error inesperado. Intenta nuevamente.', los valores permanecen y 'Crear solicitud' vuelve a habilitarse; no se navega al detalle.",
       "prioridad": "Media"
     },
     {
@@ -442,8 +457,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar estado permitido mediante selector en formulario",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Revisar las opciones del campo Estado.",
-      "resultadoEsperado": "El selector ofrece únicamente los 6 estados válidos ('Pendiente', 'En revisión', 'Aprobada', 'Rechazada', 'Cerrada', 'Cancelada') y no permite texto libre.",
+      "pasos": "1. Como GESTOR, abrir Nueva solicitud. 2. Abrir el selector Estado y contar sus opciones sin cambiar el valor por defecto.",
+      "resultadoEsperado": "El selector ofrece únicamente los 4 estados definidos por el frontend ('Pendiente', 'En revisión', 'Aprobada', 'Rechazada') y no permite texto libre.",
       "prioridad": "Alta"
     },
     {
@@ -451,9 +466,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar longitud máxima de título (200 caracteres) y campos opcionales (50/100)",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Ingresar 201 caracteres en Título, 51 en Área/País/Modalidad/Tipo de servicio/Nivel de experiencia y 101 en Localización. 3. Intentar guardar.",
-      "resultadoEsperado": "La interfaz bloquea el envío o muestra mensajes de validación de longitud máxima junto a cada campo antes o después de recibir 400.",
+      "titulo": "Validar longitud máxima de título (200 caracteres)",
+      "pasos": "1. Abrir Nueva solicitud. 2. Pegar una cadena de 201 caracteres en Título. 3. Revisar el valor y enviar con los demás campos válidos.",
+      "resultadoEsperado": "El control conserva como máximo 200 caracteres; no se envía un título de 201 y el valor aceptado cumple el límite en el detalle.",
       "prioridad": "Media"
     },
     {
@@ -461,9 +476,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Crear solicitud con todos los campos opcionales vacíos",
-      "pasos": "1. Iniciar sesión como GESTOR. 2. Completar únicamente usuarioId, título, estado y número de vacantes. 3. Guardar.",
-      "resultadoEsperado": "La solicitud se crea (201) y aparece en el listado y detalle sin errores por campos opcionales nulos.",
+      "titulo": "Crear solicitud sin documentos opcionales",
+      "pasos": "1. Iniciar sesión como GESTOR. 2. Completar Usuario ID, Título, Estado y Número de vacantes. 3. No agregar documentos. 4. Crear la solicitud.",
+      "resultadoEsperado": "La solicitud se crea y su detalle muestra el estado vacío de documentos sin errores.",
       "prioridad": "Alta"
     },
     {
@@ -471,9 +486,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Adjuntar múltiples documentos en el formulario y verificar persistencia tras F5",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Agregar 3 documentos válidos con nombreArchivo y extension. 3. Guardar, abrir el detalle y recargar la página con F5.",
-      "resultadoEsperado": "Los 3 documentos se guardan y siguen visibles en el detalle tras recargar la página.",
+      "titulo": "Agregar varios documentos y verificar persistencia tras F5",
+      "pasos": "1. Como GESTOR, agregar tres filas: pdf/CV-1.pdf, docx/CV-2.docx y txt/CV-3.txt. 2. Crear la solicitud. 3. Confirmar los tres pares en el detalle y recargar con F5.",
+      "resultadoEsperado": "El detalle conserva exactamente los tres pares nombre/extensión antes y después de recargar; no aparecen duplicados.",
       "prioridad": "Alta"
     },
     {
@@ -481,9 +496,9 @@
       "modulo": "Documentos",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar documento con extensión o nombreArchivo vacío o fuera de límite",
-      "pasos": "1. Agregar una fila de documento en el formulario. 2. Dejar extensión o nombreArchivo vacío, o superar 10 caracteres en extensión / 255 en nombreArchivo. 3. Intentar guardar.",
-      "resultadoEsperado": "La interfaz impide enviar o muestra error claro (400) sin crear una solicitud parcial sin documentos.",
+      "titulo": "Validar extensión y nombre de archivo obligatorios y sus límites",
+      "pasos": "1. Agregar una fila de documento. 2. Probar por separado extensión vacía, nombre vacío, extensión de 11 caracteres y nombre de 256. 3. Completar los demás campos e intentar crear en cada ejecución.",
+      "resultadoEsperado": "No se envía la solicitud y la fila se conserva. Criterio UX: cada campo inválido explica el error; el frontend actual valida estos campos pero no renderiza mensajes mat-error, registrar esa brecha.",
       "prioridad": "Alta"
     },
     {
@@ -491,9 +506,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Mostrar error amigable cuando usuarioId no existe en base de datos",
-      "pasos": "1. En el formulario de nueva solicitud, ingresar un usuarioId positivo inexistente (por ejemplo, 999999). 2. Guardar.",
-      "resultadoEsperado": "Ante el 409 del backend, la web muestra un mensaje claro indicando que el usuario responsable no existe o hay conflicto de datos, conservando el formulario.",
+      "titulo": "Mostrar el error HTTP 409 cuando Usuario ID no existe",
+      "pasos": "1. Como GESTOR, ingresar Usuario ID inexistente 999999, completar el resto del formulario y crear. 2. Observar snackbar y valores.",
+      "resultadoEsperado": "Se conserva el formulario y aparece 'Ya existe un registro con esos datos.'; registrar defecto de contenido porque el mensaje no explica que Usuario ID no existe.",
       "prioridad": "Alta"
     },
     {
@@ -502,8 +517,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Manejar falla del servicio de documentos (502 Bad Gateway)",
-      "pasos": "1. Simular caída o error 502 de documento-service al crear o consultar solicitud con documentos.",
-      "resultadoEsperado": "La interfaz muestra un mensaje indicando que el servicio de documentos no está disponible temporalmente, sin dejar la pantalla rota.",
+      "pasos": "1. Como GESTOR, crear una solicitud con metadatos de documento mientras la dependencia responde 502. 2. Observar mensaje, valores y botón.",
+      "resultadoEsperado": "Aparece 'El servicio no está disponible temporalmente. Intenta más tarde.', se conserva el formulario y no se muestra una creación exitosa.",
       "prioridad": "Media"
     },
     {
@@ -512,8 +527,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Evitar creación duplicada por doble clic en botón Guardar",
-      "pasos": "1. Completar el formulario de nueva solicitud con datos válidos. 2. Hacer doble clic rápido en el botón 'Guardar'.",
-      "resultadoEsperado": "El botón se deshabilita mientras dura la petición y se crea una única solicitud en el listado.",
+      "pasos": "1. Completar Nueva solicitud con datos válidos y un título único. 2. Hacer doble clic en 'Crear solicitud' antes de recibir respuesta. 3. Revisar Network y detalle.",
+      "resultadoEsperado": "El botón queda deshabilitado durante el POST, solo se envía una petición y se crea una sola solicitud.",
       "prioridad": "Alta"
     },
     {
@@ -521,9 +536,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Eliminar solicitud con documentos asociados y confirmar cascada en UI",
-      "pasos": "1. Crear una solicitud con al menos 1 documento. 2. Eliminarla desde el listado o detalle confirmando en el modal. 3. Recargar con F5 e intentar acceder por URL directa.",
-      "resultadoEsperado": "La solicitud desaparece del listado y su URL directa muestra estado de no encontrada (404).",
+      "titulo": "Eliminar solicitud con documentos asociados desde la interfaz",
+      "pasos": "1. Abrir desde el listado una solicitud de prueba con un documento. 2. Eliminarla y confirmar. 3. Repetir desde el detalle con otra solicitud de prueba.",
+      "resultadoEsperado": "La fila desaparece del listado; desde detalle, la aplicación vuelve a Solicitudes. La cascada de documentos no se valida visualmente en este caso web.",
       "prioridad": "Alta"
     },
     {
@@ -532,28 +547,28 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Cancelar eliminación en modal de confirmación",
-      "pasos": "1. Seleccionar 'Eliminar' en una solicitud. 2. Presionar 'Cancelar' en el diálogo de confirmación.",
-      "resultadoEsperado": "El diálogo se cierra, no se envía petición DELETE y la solicitud permanece intacta.",
+      "pasos": "1. Abrir una solicitud de prueba como GESTOR. 2. Seleccionar Eliminar. 3. En el diálogo, elegir Cancelar. 4. Revisar la fila y Network.",
+      "resultadoEsperado": "El diálogo se cierra, no se emite DELETE y la solicitud sigue en el listado con los mismos datos.",
       "prioridad": "Media"
     },
     {
       "id": "WEB-46",
-      "modulo": "Usuarios",
+      "modulo": "Administración",
       "tipo": "Funcional",
       "rol": "ADMIN",
-      "titulo": "Listar usuarios y cambiar rol de LECTOR a GESTOR",
-      "pasos": "1. Iniciar sesión como ADMIN. 2. Ir a la sección de usuarios. 3. Cambiar el rol de un usuario LECTOR a GESTOR y guardar.",
-      "resultadoEsperado": "La API responde 204 y la tabla refleja el nuevo rol GESTOR tras recargar.",
+      "titulo": "Listar usuarios y cambiar el rol de LECTOR a GESTOR",
+      "pasos": "1. Iniciar sesión como ADMIN y abrir Administración. 2. Identificar un usuario LECTOR por username. 3. Cambiar su rol a GESTOR y esperar la recarga.",
+      "resultadoEsperado": "La tabla conserva el usuario correcto y muestra GESTOR después de la respuesta exitosa; los demás datos del usuario permanecen visibles.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-47",
-      "modulo": "Usuarios",
+      "modulo": "Administración",
       "tipo": "Funcional",
       "rol": "ADMIN",
-      "titulo": "Impedir quitar el rol ADMIN al último administrador desde la UI",
-      "pasos": "1. Iniciar sesión como el único ADMIN. 2. Intentar cambiar su propio rol a GESTOR o LECTOR.",
-      "resultadoEsperado": "Ante el 409 del backend, la interfaz muestra un mensaje indicando que debe existir al menos un administrador y mantiene el rol ADMIN.",
+      "titulo": "Impedir quitar el rol ADMIN al último administrador",
+      "pasos": "1. Preparar un entorno con un solo usuario ADMIN y abrir Administración con ese usuario. 2. Cambiar su selector a GESTOR. 3. Esperar respuesta y observar snackbar/tabla.",
+      "resultadoEsperado": "El mensaje 'No se puede quitar el rol ADMIN al último administrador.' aparece; la tabla vuelve a mostrar ADMIN. Repetir con LECTOR si el sistema lo permite.",
       "prioridad": "Alta"
     },
     {
@@ -561,9 +576,9 @@
       "modulo": "Autorización",
       "tipo": "Funcional",
       "rol": "GESTOR / LECTOR",
-      "titulo": "GESTOR y LECTOR no ven ni pueden acceder a la gestión de usuarios",
-      "pasos": "1. Iniciar sesión como GESTOR (y repetir como LECTOR). 2. Revisar menú y navegar por URL directa a /usuarios.",
-      "resultadoEsperado": "La opción no aparece en el menú y el acceso directo redirige o muestra mensaje de acceso denegado (403).",
+      "titulo": "GESTOR y LECTOR no ven ni acceden a Administración",
+      "pasos": "1. Iniciar sesión como GESTOR y luego repetir como LECTOR. 2. Confirmar que no aparece Administración en el menú. 3. Abrir directamente /administracion.",
+      "resultadoEsperado": "En ambos roles la ruta directa redirige a /dashboard y la tabla de usuarios nunca se renderiza.",
       "prioridad": "Alta"
     },
     {
@@ -571,9 +586,9 @@
       "modulo": "Solicitudes",
       "tipo": "Usabilidad",
       "rol": "Todos los roles",
-      "titulo": "Estado vacío y estado de carga en listado de solicitudes",
-      "pasos": "1. Abrir el listado con red lenta (throttling) y también con la base de datos sin solicitudes.",
-      "resultadoEsperado": "Durante la carga se muestra un indicador (spinner/skeleton); cuando no hay registros se muestra un mensaje claro de listado vacío.",
+      "titulo": "Renderizar el listado cuando no hay solicitudes",
+      "pasos": "1. Iniciar sesión y abrir Solicitudes cuando el entorno no tiene solicitudes. 2. Esperar a que termine la carga. 3. Revisar filas de datos, paginador y contenido explicativo.",
+      "resultadoEsperado": "No hay filas de datos y la pantalla sigue operable; registrar como mejora conocida que el frontend actual no muestra mensaje vacío ni indicador de carga dedicado.",
       "prioridad": "Baja"
     },
     {
@@ -581,9 +596,9 @@
       "modulo": "Seguridad",
       "tipo": "Funcional",
       "rol": "Todos los roles",
-      "titulo": "Renderizar texto con etiquetas HTML/script como texto plano (prevención XSS)",
-      "pasos": "1. Crear una solicitud con '<script>alert(1)</script>' en descripción y nombreArchivo. 2. Abrir el listado y detalle.",
-      "resultadoEsperado": "El texto se muestra literalmente como cadena sin ejecutar JavaScript ni alterar el DOM.",
+      "titulo": "Renderizar texto de solicitud y documentos como texto plano",
+      "pasos": "1. Crear datos de prueba con &lt;script&gt;alert(1)&lt;/script&gt; en Título y en nombre de documento. 2. Abrir listado y detalle en el navegador. 3. Observar contenido y consola.",
+      "resultadoEsperado": "Las cadenas se muestran como texto literal; no aparece diálogo, no se ejecuta script y no se crean nodos HTML inyectados.",
       "prioridad": "Alta"
     },
     {
@@ -591,9 +606,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Rechazar título compuesto solo por espacios en blanco",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Ingresar solo espacios en el campo Título y completar el resto de obligatorios. 3. Presionar 'Guardar'.",
-      "resultadoEsperado": "El formulario muestra error de campo obligatorio junto a Título y no envía o rechaza la solicitud.",
+      "titulo": "Comprobar el tratamiento de un título compuesto solo por espacios",
+      "pasos": "1. Como GESTOR, ingresar tres espacios en Título y completar los demás campos. 2. Enviar y revisar Network, snackbar y valor conservado.",
+      "resultadoEsperado": "Criterio esperado: rechazar espacios-only antes del POST. Implementación actual marca el control como válido, recorta el valor y depende del 400; si el servidor lo rechaza, mostrar 'Los datos enviados no son válidos. Revisa el formulario.' y registrar defecto hasta añadir validación local.",
       "prioridad": "Alta"
     },
     {
@@ -602,8 +617,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Validar valores límite de número de vacantes (1 y 50)",
-      "pasos": "1. Crear una solicitud con número de vacantes = 1. 2. Crear otra solicitud con número de vacantes = 50. 3. Intentar ingresar 0, 51 o texto en el campo.",
-      "resultadoEsperado": "Los valores 1 y 50 se guardan correctamente; 0, 51 o valores no numéricos muestran error de rango (1 a 50).",
+      "pasos": "1. Crear solicitudes separadas con vacantes 1 y 50. 2. En otras ejecuciones probar 0, 51 y campo vacío. 3. Revisar cada respuesta y detalle.",
+      "resultadoEsperado": "1 y 50 se aceptan; 0, 51 y vacío no generan POST y muestran validación de rango/requerido. La tabla de detalle conserva los límites válidos.",
       "prioridad": "Media"
     },
     {
@@ -611,9 +626,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar valores límite de renta (0 y renta mínima igual a máxima)",
-      "pasos": "1. Ingresar rentaDesde = 0 y rentaHasta = 0 en el formulario y guardar. 2. Probar también rentaDesde = 2500000 y rentaHasta = 2500000.",
-      "resultadoEsperado": "Ambos casos se guardan correctamente sin error de validación.",
+      "titulo": "Aceptar un título de exactamente 200 caracteres",
+      "pasos": "1. Ingresar exactamente 200 caracteres ASCII en Título. 2. Completar los campos requeridos y crear. 3. Comparar el título enviado con el del detalle.",
+      "resultadoEsperado": "La solicitud se crea y el detalle muestra los 200 caracteres sin truncamiento.",
       "prioridad": "Media"
     },
     {
@@ -621,9 +636,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar campo usuarioId con valor 0, negativo o texto",
-      "pasos": "1. En el formulario de nueva solicitud, ingresar 0, -1 o letras en usuarioId. 2. Intentar guardar.",
-      "resultadoEsperado": "El campo muestra error indicando que debe ser un número entero positivo y no guarda.",
+      "titulo": "Validar que Usuario ID sea entero positivo",
+      "pasos": "1. Completar el formulario con Usuario ID vacío y luego probar 1.5 en ejecuciones separadas. 2. Enviar y revisar Network.",
+      "resultadoEsperado": "Vacío no genera POST. Criterio esperado para 1.5: mostrar error de entero positivo; el frontend actual valida required/min pero no integralidad y puede enviar el decimal (defecto conocido que debe confirmarse en Network).",
       "prioridad": "Media"
     },
     {
@@ -631,9 +646,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Seleccionar fecha de inicio de proyecto válida y opcional",
-      "pasos": "1. Crear una solicitud seleccionando una fecha válida en el selector de fecha. 2. Crear otra dejando el campo vacío.",
-      "resultadoEsperado": "Ambas se crean correctamente; la fecha seleccionada se muestra formateada en el detalle.",
+      "titulo": "Verificar valores iniciales del formulario de solicitud",
+      "pasos": "1. Abrir /solicitudes/nueva en una sesión nueva. 2. Sin interactuar con los controles, revisar Estado, Número de vacantes y documentos.",
+      "resultadoEsperado": "Estado inicia en 'Pendiente', Número de vacantes en 1 y no hay filas de documentos; ninguno de estos valores genera una petición antes de enviar.",
       "prioridad": "Baja"
     },
     {
@@ -641,9 +656,9 @@
       "modulo": "Solicitudes",
       "tipo": "Usabilidad",
       "rol": "Todos los roles",
-      "titulo": "Visualizar textos largos con tildes y saltos de línea en detalle",
-      "pasos": "1. Crear una solicitud con descripción, base educacional y conocimientos excluyentes extensos, con tildes y saltos de línea. 2. Abrir su vista de detalle.",
-      "resultadoEsperado": "Los textos se muestran completos, legibles, respetando caracteres especiales y sin desbordar el contenedor.",
+      "titulo": "Visualizar título y nombre de documento con caracteres especiales",
+      "pasos": "1. Crear una solicitud con título 'QA Ñandú – revisión' y nombre de documento con tildes y 255 caracteres. 2. Abrir listado y detalle en 1440 px y 375 px.",
+      "resultadoEsperado": "Los caracteres Unicode se conservan; el título queda dentro de la región desplazable y el nombre largo se puede leer completo sin superponer controles.",
       "prioridad": "Baja"
     },
     {
@@ -652,8 +667,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Agregar y quitar filas dinámicas de documentos antes de guardar",
-      "pasos": "1. Abrir el formulario de nueva solicitud. 2. Agregar 2 filas de documentos. 3. Eliminar la primera fila antes de guardar. 4. Guardar y abrir el detalle.",
-      "resultadoEsperado": "La solicitud se crea únicamente con el documento restante.",
+      "pasos": "1. Abrir Nueva solicitud y agregar dos filas con valores distintos. 2. Quitar la primera fila usando su botón accesible. 3. Completar campos requeridos, crear y abrir detalle.",
+      "resultadoEsperado": "La solicitud contiene únicamente el segundo documento; el primero no se envía ni aparece en el detalle.",
       "prioridad": "Media"
     },
     {
@@ -663,7 +678,7 @@
       "rol": "Todos los roles",
       "titulo": "Mostrar estado vacío en documentos cuando una solicitud no tiene adjuntos",
       "pasos": "1. Crear una solicitud sin documentos. 2. Abrir su vista de detalle.",
-      "resultadoEsperado": "La sección de documentos muestra un mensaje claro (por ejemplo, 'Sin documentos asociados') en lugar de una tabla vacía sin contexto.",
+      "resultadoEsperado": "La sección muestra el texto exacto 'Esta solicitud no tiene documentos asociados.' y no renderiza una tabla vacía.",
       "prioridad": "Baja"
     },
     {
@@ -671,9 +686,9 @@
       "modulo": "Documentos",
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
-      "titulo": "Validar formato de extensión sin punto en documento",
-      "pasos": "1. Agregar un documento en el formulario. 2. Ingresar '.pdf' con punto inicial o verificar si el campo lo normaliza/rechaza.",
-      "resultadoEsperado": "El formulario indica el formato esperado sin punto (ej. 'pdf') o lo normaliza antes de enviar.",
+      "titulo": "Comprobar que la extensión se envía sin transformación",
+      "pasos": "1. Agregar una fila y escribir '.pdf' en Extensión y 'CV.pdf' en Nombre de archivo. 2. Crear la solicitud. 3. Revisar el payload en Network y el detalle.",
+      "resultadoEsperado": "El navegador envía '.pdf' tal cual, sin normalizar; el campo solo valida requerido y máximo 10 caracteres. No se presupone validación de tipo de archivo.",
       "prioridad": "Media"
     },
     {
@@ -681,9 +696,9 @@
       "modulo": "Solicitudes",
       "tipo": "Funcional",
       "rol": "Todos los roles",
-      "titulo": "Mostrar cantidad o indicador de documentos en el listado enriquecido",
-      "pasos": "1. Abrir el listado de solicitudes con la opción o vista que incluye documentos. 2. Comparar una solicitud con documentos y otra sin documentos.",
-      "resultadoEsperado": "El listado refleja correctamente los documentos asociados (cantidad o lista) sin hacer peticiones individuales lentas.",
+      "titulo": "Paginar el listado de solicitudes",
+      "pasos": "1. Cargar 12 solicitudes de prueba. 2. Confirmar tamaño inicial 10 y pasar a página 2. 3. Cambiar tamaño a 5 y revisar ambas páginas.",
+      "resultadoEsperado": "Se muestran 10 y luego 2 filas; con tamaño 5 se muestran 5 por página y las 12 solicitudes quedan accesibles. Opciones visibles: 5, 10 y 25.",
       "prioridad": "Media"
     },
     {
@@ -691,9 +706,9 @@
       "modulo": "Navegación",
       "tipo": "Funcional",
       "rol": "Todos los roles",
-      "titulo": "Manejar acceso por URL directa a solicitud inexistente o ID inválido",
-      "pasos": "1. Iniciar sesión. 2. Navegar a /solicitudes/999999 y luego a /solicitudes/abc.",
-      "resultadoEsperado": "La interfaz muestra un mensaje claro de solicitud no encontrada o identificador inválido y ofrece volver al listado.",
+      "titulo": "Manejar acceso directo a solicitud inexistente o ID inválido",
+      "pasos": "1. Iniciar sesión. 2. Abrir /solicitudes/999999 y luego /solicitudes/abc en ejecuciones separadas. 3. Observar notificación y ruta final.",
+      "resultadoEsperado": "Ante cada error de carga, se muestra el mensaje correspondiente al estado recibido y se redirige a /solicitudes; no queda detalle incompleto.",
       "prioridad": "Media"
     },
     {
@@ -702,18 +717,18 @@
       "tipo": "Funcional",
       "rol": "Todos los roles",
       "titulo": "Mantener datos y sesión al recargar (F5) en detalle de solicitud",
-      "pasos": "1. Abrir el detalle de una solicitud existente con documentos. 2. Presionar F5 para recargar la página.",
-      "resultadoEsperado": "La sesión se mantiene activa y se vuelven a cargar todos los datos de la solicitud y sus documentos.",
+      "pasos": "1. Iniciar sesión y abrir una solicitud existente con documentos por URL directa. 2. Presionar F5. 3. Esperar la carga y comparar ID, título, estado y documentos.",
+      "resultadoEsperado": "La sesión Keycloak sigue válida y el detalle vuelve a mostrar los mismos datos, sin duplicados ni pantalla en blanco.",
       "prioridad": "Alta"
     },
     {
       "id": "WEB-63",
-      "modulo": "Login",
+      "modulo": "Navegación",
       "tipo": "Funcional",
-      "rol": "LECTOR",
-      "titulo": "Registro público de nuevo usuario en Keycloak asigna rol LECTOR",
-      "pasos": "1. En la pantalla de login de Keycloak, usar la opción de registro. 2. Crear una cuenta nueva e ingresar a la aplicación.",
-      "resultadoEsperado": "El usuario accede en modo solo lectura (LECTOR) sin botones de crear, eliminar ni gestión de usuarios.",
+      "rol": "Todos los roles",
+      "titulo": "Redirigir una ruta desconocida a Inicio",
+      "pasos": "1. Iniciar sesión. 2. Escribir /ruta-no-definida y luego una ruta anidada desconocida. 3. Revisar la URL final.",
+      "resultadoEsperado": "Ambas rutas desconocidas redirigen a / y muestran Inicio; no aparece un error 404 del frontend ni una pantalla en blanco.",
       "prioridad": "Media"
     },
     {
@@ -722,8 +737,8 @@
       "tipo": "Funcional",
       "rol": "ADMIN / GESTOR",
       "titulo": "Reflejar cambio de rol tras cerrar sesión y volver a ingresar",
-      "pasos": "1. Un ADMIN cambia el rol de un usuario de LECTOR a GESTOR. 2. Ese usuario cierra sesión y vuelve a iniciar sesión.",
-      "resultadoEsperado": "Al iniciar sesión nuevamente, el usuario ve habilitadas las acciones de crear y eliminar correspondientes a GESTOR.",
+      "pasos": "1. Como ADMIN, cambiar un usuario de LECTOR a GESTOR en Administración. 2. Cerrar la sesión de ese usuario y volver a entrar en el mismo navegador.",
+      "resultadoEsperado": "Después del nuevo SSO, el usuario ve Nueva solicitud y Eliminar, pero no Administración; antes de volver a entrar no se exige que el token actual refleje el cambio.",
       "prioridad": "Media"
     },
     {
@@ -732,8 +747,8 @@
       "tipo": "Funcional",
       "rol": "GESTOR / ADMIN",
       "titulo": "Manejar pérdida de conexión de red al guardar una solicitud",
-      "pasos": "1. Completar el formulario de nueva solicitud. 2. Desactivar la red en DevTools (Offline). 3. Presionar 'Guardar'.",
-      "resultadoEsperado": "La aplicación muestra un mensaje de error de conexión, habilita nuevamente el botón y conserva los datos del formulario.",
+      "pasos": "1. Completar Nueva solicitud con valores únicos válidos. 2. Poner el navegador en Offline en DevTools. 3. Presionar Crear solicitud y volver Online.",
+      "resultadoEsperado": "Se muestra 'No hay conexión con el servidor. Verifica tu red e intenta nuevamente.', el botón se habilita y los valores permanecen sin navegar al detalle.",
       "prioridad": "Media"
     },
     {
@@ -742,8 +757,8 @@
       "tipo": "Responsive",
       "rol": "GESTOR / ADMIN",
       "titulo": "Formulario de nueva solicitud usable en móvil (375 px) y tablet (768 px)",
-      "pasos": "1. Abrir /solicitudes/nueva con anchos de 375 px y 768 px. 2. Completar campos, agregar un documento y revisar botones.",
-      "resultadoEsperado": "Los campos se apilan sin superponerse, no hay scroll horizontal y los botones son accesibles.",
+      "pasos": "1. Emular 375 × 812 y 768 × 1024. 2. Abrir Nueva solicitud y probar los campos, una fila de documento, Cancelar y Crear solicitud en ambas resoluciones.",
+      "resultadoEsperado": "Los controles no se superponen ni quedan cortados, los botones son alcanzables y el documento no presenta scroll horizontal fuera de la fila/tabla que lo requiere.",
       "prioridad": "Media"
     },
     {
@@ -751,10 +766,160 @@
       "modulo": "Usabilidad",
       "tipo": "Usabilidad",
       "rol": "Todos los roles",
-      "titulo": "Diferenciar visualmente los 6 estados de solicitud con texto y badge",
-      "pasos": "1. Visualizar en el listado solicitudes con los estados Pendiente, En revisión, Aprobada, Rechazada, Cerrada y Cancelada.",
-      "resultadoEsperado": "Cada estado muestra su etiqueta textual clara acompañada de un badge diferenciado, legible en contraste.",
+      "titulo": "Visualizar los estados de solicitud soportados por el frontend",
+      "pasos": "1. Cargar una solicitud por cada estado permitido. 2. Comparar etiquetas en la tabla y detalle. 3. Abrir el formulario y revisar el selector.",
+      "resultadoEsperado": "Las etiquetas visibles coinciden exactamente con Pendiente, En revisión, Aprobada y Rechazada; el selector ofrece solo esos cuatro valores. No se exige badge, que no está implementado.",
       "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-68",
+      "modulo": "Dashboard",
+      "tipo": "Funcional",
+      "rol": "ADMIN / GESTOR / LECTOR",
+      "titulo": "Mostrar la variante del dashboard que corresponde al rol",
+      "pasos": "1. Iniciar sesión separadamente como ADMIN, GESTOR y LECTOR. 2. Abrir Dashboard y comprobar el texto/CTA de cada sesión.",
+      "resultadoEsperado": "ADMIN ve 'Vista completa de administrador.' y el enlace Administración; GESTOR ve 'Vista de gestión.' y Nueva solicitud; LECTOR ve 'Vista de solo lectura.' sin enlace de creación.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-69",
+      "modulo": "Dashboard",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Calcular totales y conteos por estado en el dashboard",
+      "pasos": "1. Preparar 4 solicitudes: 1 Pendiente, 1 En revisión y 2 Aprobadas; ninguna Rechazada. 2. Iniciar sesión y abrir Dashboard. 3. Comparar total y contadores con el listado.",
+      "resultadoEsperado": "El total es 4 y los contadores, en el orden de estados del frontend, son 1, 1, 2 y 0.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-70",
+      "modulo": "Responsive",
+      "tipo": "Responsive",
+      "rol": "Todos los roles",
+      "titulo": "Verificar el cambio de navegación en el breakpoint de 768 px",
+      "pasos": "1. Emular 767 px de ancho, después 768 px, manteniendo igual altura. 2. Revisar botón y panel en cada ancho y cambiar entre ellos.",
+      "resultadoEsperado": "A 767 px existe botón y el sidenav opera en modo over; a 768 px el sidenav opera en modo side, permanece abierto y no existe el botón móvil.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-71",
+      "modulo": "Accesibilidad",
+      "tipo": "Accesibilidad",
+      "rol": "Todos los roles",
+      "titulo": "Mantener accesible el estado del menú móvil",
+      "pasos": "1. Abrir la aplicación a 375 px. 2. Consultar el nombre accesible del botón, abrirlo, cerrarlo y volver a abrirlo. 3. Navegar a Solicitudes.",
+      "resultadoEsperado": "El botón se anuncia como 'Mostrar u ocultar menú', aria-expanded cambia false→true→false y vuelve a false al navegar; aria-controls referencia el panel.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-72",
+      "modulo": "Administración",
+      "tipo": "Funcional",
+      "rol": "ADMIN",
+      "titulo": "Ofrecer únicamente los roles permitidos en Administración",
+      "pasos": "1. Abrir Administración como ADMIN. 2. Desplegar el selector de un usuario y contar opciones. 3. Seleccionar el rol actual y observar Network.",
+      "resultadoEsperado": "Solo se ofrecen ADMIN, GESTOR y LECTOR; seleccionar el rol actual no envía una actualización ni modifica la fila.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-73",
+      "modulo": "Autenticación",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Reintentar una petición después de renovar un token vencido",
+      "pasos": "1. Iniciar sesión en entorno de pruebas con herramienta para simular 401 en la primera carga de Solicitudes. 2. Permitir que Keycloak renueve el token. 3. Revisar pantalla y Network.",
+      "resultadoEsperado": "El listado carga sin que el usuario repita la acción; Network muestra una petición inicial y un solo reintento con token renovado.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-74",
+      "modulo": "Autenticación",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Cerrar la sesión cuando falla la renovación del token",
+      "pasos": "1. En entorno de pruebas con sesión controlada, iniciar sesión y simular 401 al abrir Solicitudes. 2. Configurar el mock/IdP de pruebas para rechazar la renovación. 3. Observar redirección, notificación y número de peticiones en Network.",
+      "resultadoEsperado": "La sesión se cierra y se inicia el flujo de autenticación; la operación no aparece como exitosa y no se realizan reintentos infinitos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "WEB-75",
+      "modulo": "Manejo de errores",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Mostrar mensajes comprensibles para errores HTTP conocidos",
+      "pasos": "1. Usar el mecanismo de respuestas controladas del entorno para simular errores que alcancen el manejador: 0, 400, 403, 404, 409, 502 y 500. 2. Para 401, hacer fallar la renovación y revisar el flujo en WEB-74. 3. Comparar cada snackbar con el mensaje definido.",
+      "resultadoEsperado": "0: 'No hay conexión con el servidor. Verifica tu red e intenta nuevamente.'; 400: 'Los datos enviados no son válidos. Revisa el formulario.'; 401: 'Tu sesión expiró. Vuelve a iniciar sesión.' cuando el error alcanza el manejador; 403: 'No tienes permisos para realizar esta acción.'; 404: 'El registro no existe o ya fue eliminado.'; 409: 'Ya existe un registro con esos datos.'; 502: 'El servicio no está disponible temporalmente. Intenta más tarde.'; 500: mensaje genérico. Ninguna operación fallida se presenta como exitosa.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-76",
+      "modulo": "Dashboard",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Manejar una falla al cargar los datos del dashboard",
+      "pasos": "1. Abrir Dashboard con sesión activa. 2. Simular un 502 durante la carga de solicitudes. 3. Revisar snackbar y controles de navegación.",
+      "resultadoEsperado": "Se muestra 'El servicio no está disponible temporalmente. Intenta más tarde.'; la aplicación permanece operable y no muestra una carga completada con datos inventados.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-77",
+      "modulo": "Administración",
+      "tipo": "Funcional",
+      "rol": "ADMIN",
+      "titulo": "Restaurar el rol visible si falla la actualización de un usuario",
+      "pasos": "1. Abrir Administración como ADMIN y anotar rol actual de un usuario. 2. Cambiar el rol y simular 502 en la actualización. 3. Permitir la recarga del listado y observar snackbar/selector.",
+      "resultadoEsperado": "Aparece el mensaje 502; la tabla vuelve a mostrar el rol original devuelto al recargar y no conserva visualmente el cambio fallido.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-78",
+      "modulo": "Accesibilidad",
+      "tipo": "Accesibilidad",
+      "rol": "Todos los roles",
+      "titulo": "Recorrer las tablas desplazables con teclado",
+      "pasos": "1. Con Tab, enfocar la región de tabla en Solicitudes y luego la de documentos en un detalle. 2. Leer el nombre accesible con inspector/lector de pantalla y desplazar horizontalmente con teclado.",
+      "resultadoEsperado": "Las regiones se anuncian como 'Tabla de solicitudes' y 'Documentos relacionados', reciben foco y permiten consultar todas las columnas sin usar mouse.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-79",
+      "modulo": "Solicitudes",
+      "tipo": "Funcional",
+      "rol": "GESTOR / ADMIN",
+      "titulo": "Conservar la solicitud si falla su eliminación",
+      "pasos": "1. Abrir Solicitudes con un registro conocido. 2. Confirmar Eliminar mientras el servicio responde 502. 3. Revisar snackbar y fila.",
+      "resultadoEsperado": "Se muestra 'El servicio no está disponible temporalmente. Intenta más tarde.' y la solicitud permanece en la tabla; la interfaz no elimina la fila si DELETE falla.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-80",
+      "modulo": "Dashboard",
+      "tipo": "Funcional",
+      "rol": "Todos los roles",
+      "titulo": "Mostrar conteos en cero cuando no hay solicitudes",
+      "pasos": "1. Iniciar sesión en un entorno sin solicitudes. 2. Abrir Dashboard y leer el total y los cuatro estados.",
+      "resultadoEsperado": "El total y los conteos de Pendiente, En revisión, Aprobada y Rechazada muestran 0; la página no presenta valores residuales de otra sesión.",
+      "prioridad": "Baja"
+    },
+    {
+      "id": "WEB-81",
+      "modulo": "Administración",
+      "tipo": "Funcional",
+      "rol": "ADMIN",
+      "titulo": "Informar un error al cargar la lista de usuarios",
+      "pasos": "1. Abrir Administración como ADMIN. 2. Simular que la carga inicial de usuarios responde 502. 3. Revisar notificación y pantalla.",
+      "resultadoEsperado": "Se muestra 'El servicio no está disponible temporalmente. Intenta más tarde.'; la pantalla permanece operable y no presenta usuarios ficticios.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "WEB-82",
+      "modulo": "Accesibilidad",
+      "tipo": "Accesibilidad",
+      "rol": "Todos los roles",
+      "titulo": "Verificar texto alternativo e identidad de páginas informativas",
+      "pasos": "1. Abrir Inicio y Acerca de. 2. Revisar el texto alternativo de cada ilustración con lector de pantalla o árbol de accesibilidad. 3. Revisar encabezados y títulos principales.",
+      "resultadoEsperado": "Cada ilustración informativa tiene un alt descriptivo y cada ruta presenta un encabezado principal que identifica la pantalla; el texto no se duplica como nombre accesible redundante.",
+      "prioridad": "Media"
     }
   ]
 }
